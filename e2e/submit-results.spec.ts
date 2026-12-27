@@ -118,6 +118,12 @@ test("a correctly drawn Grade 4 line plot survives reload and earns credit", asy
   await page.goto("/test?grade=4&subject=math&type=cat&test=6&attempt=plot-six");
   const dots = page.locator(".tds-progress-dots .tds-dot");
   await dots.nth(28).click({force:true});
+  await expect(page.locator(".line-plot-label")).toHaveCount(5);
+  const xs = await page.locator(".line-plot-label").evaluateAll(labels => labels.map(el => el.getBoundingClientRect().left));
+  expect(new Set(xs).size).toBe(5);
+  for (const row of await page.locator(".line-plot-row").all()) {
+    expect(await row.locator("button").evaluateAll(cells => cells.map(el => el.getBoundingClientRect().left))).toEqual(xs);
+  }
   for (const [column, count] of [[1,2],[2,1],[3,3],[4,1]]) {
     await page.locator(".line-plot-row").nth(4-count).locator(".line-plot-cell").nth(column).click();
   }

@@ -35,7 +35,7 @@ Checks cover every stored key and rubric registration, individual choice scoring
 
 A separate [reference response suite](../tests/independent-answers.test.ts) checks 1,319 automatically scored CAASPP items and 204 STAR items. Methods include grade 4 released scoring references, parallel numerical solutions, answer choices, text evidence and shared rules for recurring templates. This was a self-review with access to the original keys. A reference response can catch scoring errors but cannot prove that every distractor is unambiguous. The other 61 items need adult rubric judgment.
 
-Tests 6–18 repeat many structures. Nine math positions in each form have the same stored answer across that entire group. Use these for practice after a skill lesson. For a fresh check, use Test 2, then 4 or 19, then 5 or 20. Keep Test 1 for the closest released example.
+Tests 6–18 repeat many structures. Each of 12 math questions (2, 8, 11, 12, 14, 15, 18, 19, 22, 23, 28 and 29) now uses a different set of numbers on each form. Shape classification, symmetry and other conceptual questions can still repeat. Use these for practice after a skill lesson. For a fresh check, use Test 2, then 4 or 19, then 5 or 20. Keep Test 1 for the closest released example.
 
 Tests 19 and 20 introduce new stories, information sources, four listening recordings, evidence questions, and shared math tasks about theater income and mosaic costs. Compared with Test 1, the new forms have shorter sources and a different mix of math controls. They match the section sizes, points, CAT claim counts, and ELA paired-question positions. Their prompts are checked against earlier forms after removing numeric differences. Difficulty is estimated.
 
@@ -65,7 +65,7 @@ The companion forms share some templates and skills. The labels are intended pra
 
 - `npm run eval:grade4`: all 20 forms pass; 1,380 runtime items checked against locked fixtures, corrected Test 1 section counts/points, scoring keys, required assets, and manual-rubric registrations.
 - Test 1’s documented adaptations include typed/selected response controls and visible editing targets. Its listening warning remains: local narration follows exact official transcripts rather than copying the original session-scoped audio file.
-- All 1,898 automated tests pass, including data, integrity, scoring, constraint, and content regressions.
+- All 1,899 automated tests pass, including data, integrity, scoring, constraint, and content regressions.
 - Production build and TypeScript checks pass.
 - The complete 119-check Chromium browser suite passes: existing CAASPP flows, new forms and question screens, custom response controls, listening-media metadata loading, forward-only writing flow, persistence, navigation, version isolation, School Studies regression, all six complete STAR fixed attempts, both adaptive routes, timer expiry and legacy-record isolation.
 - Desktop and mobile STAR screenshots visually reviewed; no horizontal overflow in the mobile check. Screenshots and local QA files remain outside the commit.

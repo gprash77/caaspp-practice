@@ -33,7 +33,7 @@ describe("Grade 4 Phase 4 release gate", () => {
       .toEqual(["easy", "easy", "medium", "hard", "hard"]);
     for (const testNumber of tests) {
       expect(getAssessmentManifest(4, testNumber)).toBeDefined();
-      expect(getAssessmentManifest(4, testNumber, { includeUnavailable: true })?.bankVersion).toBe("2026-12-27.2");
+      expect(getAssessmentManifest(4, testNumber, { includeUnavailable: true })?.bankVersion).toBe("2026-12-27.3");
     }
   });
 

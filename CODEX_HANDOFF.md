@@ -2,7 +2,7 @@
 
 ## December 27, 2026 — Second answer review and Tests 19 and 20
 
-This update supersedes the 18-form inventory below. See [review coverage and limitations](docs/grade4-readiness.md). Grade 4 now has 20 forms with a difficulty filter. Forms 2–4 and 6–20 use bank 2026-12-27.2. Test 5 stays on 2026-12-27.1. Test 1 stays locked. Use tests/independent-answers.test.ts for separate expected solutions and lib/grade4-fresh.ts for the two new forms. Tests 6–18 share many patterns. Keep the unrelated tmp/ directory untracked.
+This update supersedes the 18-form inventory below. See [review coverage and limitations](docs/grade4-readiness.md). Grade 4 now has 20 forms with a difficulty filter. Forms 2–4 and 19–20 use bank 2026-12-27.2. Tests 6–18 use 2026-12-27.3 after varying numeric data in 12 Math CAT question positions. The ELA content and performance tasks are unchanged. Test 5 stays on 2026-12-27.1. Test 1 stays locked. Use tests/independent-answers.test.ts for separate expected solutions and lib/grade4-fresh.ts for the two new forms. Tests 6–18 share many patterns. Keep the unrelated tmp/ directory untracked.
 
 ## December 27, 2026 — January Grade 4 update
 

@@ -92,6 +92,20 @@ function choices(options:Question["options"], ...terms:(string|RegExp)[]) {
     return matches[0].label;
   }).join("");
 }
+function measure(text:string) {
+  const parts = text.split(" ");
+  const [top,bottom=1] = parts.pop()!.split("/").map(Number);
+  return Number(parts[0]??0)+top/bottom;
+}
+it("varies the actual numeric data across all thirteen forms",()=>{
+  for(const index of [2,8,11,12,14,15,18,19,22,23,28,29]){
+    const datasets=Array.from({length:13},(_,i)=>{
+      const q=getQuestions(4,"math","cat",i+6)[index-1];
+      return nums(q.gridRows?.join(" ") ?? q.questionText).join(",");
+    });
+    expect(new Set(datasets).size, "Question "+index).toBe(13);
+  }
+});
 for(let n=6;n<=18;n++) it("solves the displayed math problems for form "+n,()=>{
   const items=getQuestions(4,"math","cat",n);
   const data=(i:number)=>nums(items[i-1].questionText);
@@ -102,17 +116,56 @@ for(let n=6;n<=18;n++) it("solves the displayed math problems for form "+n,()=>{
   const [start,total]=data(4),[groups,size,,part]=data(5),[count,unit]=data(6),[a,b,c]=data(7);
   const [s,t]=data(10),[amount]=data(13),[yards]=data(16),[x,y]=data(20),[u,v,w,z]=data(21);
   const half=data(26)[0]/2,[value,divisor]=data(27), subtotal=data(31)[0]/4;
+  const classes=items[7].gridRows!.map(Number).map(k=>{
+    const prime=Array.from({length:k-2},(_,i)=>i+2).every(f=>k%f!==0);
+    return prime?"0":k%6===0?"12":"1";
+  });
+  const [num1,den1,num2,den2]=data(11);
+  const comparison=num1/den1>num2/den2?"greater":"less";
+  const methods=items[10].options!.filter(o=>/^(Use denominator|Compare cross)/.test(o.text));
+  for(const option of methods){
+    expect(option.text).toContain("is "+comparison+" than");
+    const vals=nums(option.text);
+    if(vals.length===5){
+      expect(vals[1]/vals[2]).toBe(num1/den1);
+      expect(vals[3]/vals[4]).toBe(num2/den2);
+      expect(vals[2]).toBe(vals[4]);
+    }else expect(vals).toEqual([num1,den2,num2,den1]);
+  }
+  const amounts=(id:number)=>items[id-1].questionText.match(/(?:\d+ )?\d+\/\d+|\d+/g)!.map(measure);
+  const [length,used]=amounts(12);
+  const matches=items[13].gridRows!.map(row=>String(items[13].gridColumns!.map(Number).indexOf(measure(row))));
+  const [left,right]=items[14].questionText.match(/0\.\d+/g)!;
+  const [duration,pause]=data(18), interval=(duration-pause)/2;
+  const [supply,portion]=amounts(19);
+  const [p,q,r,h]=data(22);
+  expect(p/q).toBe(r/h);
+  const [perimeter,l1,w1,l2,w2]=data(23);
+  expect([2*(l1+w1),2*(l2+w2)]).toEqual([perimeter,perimeter]);
+  const mat=l1*w1>l2*w2?[l1,w1]:[l2,w2];
+  const observed=amounts(28);
+  const conclusions=items[27].options!.filter(o=>{
+    const terms=o.text.match(/(?:\d+ )?\d+\/\d+|\d+/g)?.map(measure)??[];
+    if(o.text.startsWith("The greatest"))return Math.max(...observed)===terms[0];
+    if(o.text.startsWith("There are five"))return observed.length===5;
+    return observed.filter(x=>x===terms[0]).length===2 && 2*terms[0]===terms[1];
+  }).map(o=>o.label).join("");
+  expect(conclusions).toHaveLength(2);
+  const points=amounts(29);
+  expect(points).toHaveLength(7);
+  const heights=items[28].linePlotLabels!.map(label=>points.filter(x=>x===measure(label)).length);
+  expect(Math.max(...heights)).toBeLessThanOrEqual(items[28].linePlotMaxDots!);
   const solutions:Response[]=[
-    pair(1,round(1000)+" and "+round(10000),/^Use the hundreds/),pick(2,fmt(600004+1000*data(2)[1])),
+    pair(1,round(1000)+" and "+round(10000),/^Use the hundreds/),pick(2,fmt(100000*data(2)[0]+1000*data(2)[1]+data(2)[2])),
     pick(3,/digit in the thousands place/,/digit in the ten-thousands/),[total-start,total-start],[groups*part,groups*size],
     pair(6,String(Math.floor(count/unit)),new RegExp("^"+count%unit+" remain")),pick(7,"("+a+" × "+b+") − "+c),
-    grid("0","12","0"),pair(9,/Add 5/,String(data(9)[0]+25)),pick(10,s+" × "+t+" = □"),
-    pick(11,/Use denominator 18/,/Compare cross/),"3/2",pair(13,String(amount*3/8),"("+amount+" ÷ 8) × 3"),
-    diagonal,pair(15,"0.6 > 0.57",/^Write 0.6 as/),[yards*3,yards*36],grid("012","01","02"),
-    [40,40],[4,"1/2"],[x*20,x*y],pair(21,w*z>u*v?"Greater than":"Less than",/^The estimate is/),
-    pick(22,/^Divide numerator/,/^Multiply numerator/),pair(23,/6-by-8/,/side lengths/),grid("01","2","1"),
+    grid(...classes),pair(9,/Add 5/,String(data(9)[0]+25)),pick(10,s+" × "+t+" = □"),
+    pick(11,/Use denominator /,/Compare cross/),String((length-used)*4)+"/4",pair(13,String(amount*3/8),"("+amount+" ÷ 8) × 3"),
+    grid(...matches),pair(15,left+(Number(left)>Number(right)?" > ":" < ")+right,/^Write 0\./),[yards*3,yards*36],grid("012","01","02"),
+    [interval,interval],[Math.floor(supply/portion),supply%portion],[x*20,x*y],pair(21,w*z>u*v?"Greater than":"Less than",/^The estimate is/),
+    pick(22,new RegExp("^Divide numerator.* by "+p/r+"\\."),new RegExp("^Multiply numerator.* by "+q/h+"\\.")),pair(23,"The "+mat.join("-by-")+" mat",/side lengths/),grid("01","2","1"),
     [...axes,"diagonal-a","diagonal-b"],[90-half,90+half],pick(27,"About "+Math.round(value/divisor/10)*10),
-    pick(28,/^The two 1\/2/,/^The two 3\/4/),plot(0,2,1,3,1),[2,Math.ceil((data(30)[2]-6)/2)],[subtotal,.75,subtotal+.75]
+    conclusions,plot(...heights),[2,Math.ceil((data(30)[2]-6)/2)],[subtotal,.75,subtotal+.75]
   ];
   items.forEach((q,i)=>solve(q,solutions[i]));
 });
