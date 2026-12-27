@@ -112,6 +112,18 @@ test.describe("Grade 4 Test 1 official baseline", () => {
     await firstTask.getByLabel("Awarded points").fill("0");
     await firstTask.getByRole("button", { name: "SAVE MANUAL SCORE" }).click();
     await expect(firstTask.getByText("Manually Scored (0/2)")).toBeVisible();
+    const essay = page.locator(".question-review").last();
+    await essay.getByLabel("Scorer name").fill("Parent Reviewer");
+    await essay.getByLabel("Organization/Purpose").fill("0");
+    await essay.getByLabel("Evidence/Elaboration").fill("4");
+    await essay.getByLabel("Conventions").fill("2");
+    await essay.getByRole("button", { name: "SAVE MANUAL SCORE" }).click();
+    await expect(essay.getByRole("alert")).toContainText("from 1 to 4");
+    await essay.getByLabel("Organization/Purpose").fill("3");
+    await essay.getByRole("button", { name: "SAVE MANUAL SCORE" }).click();
+    await expect(essay.getByText("Manually Scored (9/10)")).toBeVisible();
+    await page.reload();
+    await expect(essay.getByText("Manually Scored (9/10)")).toBeVisible();
     await page.reload();
     await expect(page.locator(".question-review").first().getByText("Manually Scored (0/2)")).toBeVisible();
   });

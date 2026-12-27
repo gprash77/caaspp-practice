@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { writingGenre } from "@/lib/grade4-writing";
 import { listAvailableAssessments } from "@/lib/assessment-manifest";
 
 const tests = [
@@ -36,11 +37,13 @@ const tests = [
   },
 ];
 
+// Keep server-rendered controls disabled until React attaches their handlers.
+const subscribeToHydration = () => () => {};
+
 export default function Home() {
   const router = useRouter();
-  const [ready, setReady] = useState(false);
-  useEffect(() => { setReady(true); }, []);
-  const [grade, setGrade] = useState("3");
+  const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
+  const [grade, setGrade] = useState("4");
   const [practiceTest, setPracticeTest] = useState("1");
   const availableTests = listAvailableAssessments(Number(grade));
 
@@ -66,8 +69,8 @@ export default function Home() {
             <Link href="/star" style={{ padding: "10px 16px", borderRadius: 6, background: "#e7eff9", color: "#143d62", fontWeight: 600, textDecoration: "none", border: "1px solid #a9bed5" }}>STAR Reading & Math →</Link>
             <Link href="/alignment" style={{ padding: "10px 16px", color: "#143d62", fontWeight: 600 }}>Sources & accuracy checks →</Link>
           </nav>
-          <div style={{ display: "flex", gap: 16, marginBottom: 0 }}>
-            <div className="select-group" style={{ flex: 1 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", columnGap: 16 }}>
+            <div className="select-group" style={{ flex: "1 1 230px" }}>
               <label htmlFor="grade">Select Grade</label>
               <select
                 id="grade"
@@ -86,7 +89,7 @@ export default function Home() {
                 </option>
               </select>
             </div>
-            <div className="select-group" style={{ flex: 1 }}>
+            <div className="select-group" style={{ flex: "1 1 230px" }}>
               <label htmlFor="practiceTest">Practice Test</label>
               <select
                 id="practiceTest"
@@ -109,6 +112,17 @@ export default function Home() {
               </select>
             </div>
           </div>
+
+          {grade === "4" && (
+            <p style={{ margin: "0 0 16px", color: "#274960", fontSize: 14 }}>
+              <strong>{writingGenre(Number(practiceTest))} writing</strong> · {Number(practiceTest) === 1
+                ? "Released practice questions with adapted controls and audio."
+                : Number(practiceTest) <= 5
+                  ? "Longer reading and listening than Test 1. Allow extra time."
+                  : "Shorter writing sources than Test 1. Allow time to plan and revise."}
+              {practiceTest === "1" && <> <a href="https://www.caaspp-elpac.org/resources/preparation/practice-and-training-tests/" style={{ textDecoration: "underline" }}>Try the official student interface</a></>}
+            </p>
+          )}
 
           <div style={{ marginBottom: 16 }}>
             <label style={{ display: "block", fontWeight: 600, marginBottom: 12, color: "#333", fontSize: 15 }}>

@@ -1,7 +1,9 @@
+import { fullWrite } from "./grade4-writing";
+import { answerPositions, optionRubric } from "./practice-options";
 import type { Question } from "./questions";
 import { grade4Phase4Sources } from "./grade4-phase4-sources";
 
-const BANK_VERSION = "2026-11-14.1";
+const BANK_VERSION = "2026-12-27.1";
 const LETTERS = "ABCDEFGH";
 type ElaItem = Omit<Question, "id" | "grade" | "subject" | "practiceTest" | "provenance" | "claim" | "dok"> & { dok?: number };
 
@@ -19,7 +21,7 @@ function balance(question: Question): Question {
     const amount = shift % values.length;
     return [...values.slice(amount), ...values.slice(0, amount)].map((entry, index) => ({ ...entry, label: LETTERS[index] }));
   };
-  const shift = question.id % 4;
+  const shift = (question.id + (question.practiceTest ?? 0)) % 4;
   const copy = { ...question };
   if (copy.options?.length) {
     const length = copy.options.length;
@@ -50,6 +52,8 @@ function balance(question: Question): Question {
 }
 
 function balanceSingleAnswerPositions(questions: Question[]): Question[] {
+  const count = questions.reduce((sum, q) => sum + (q.type === "two-part" ? 2 : q.type === "multiple-choice" ? 1 : 0), 0);
+  const positions = answerPositions(count, questions[0].id);
   let cursor = 0;
   const rotateTo = (
     values: { label: string; text: string }[],
@@ -69,17 +73,17 @@ function balanceSingleAnswerPositions(questions: Question[]): Question[] {
   return questions.map((question) => {
     const copy = { ...question };
     if (copy.options?.length && typeof copy.correctAnswer === "string") {
-      const moved = rotateTo(copy.options, copy.correctAnswer, LETTERS[cursor++ % 4]);
+      const moved = rotateTo(copy.options, copy.correctAnswer, LETTERS[positions[cursor++]]);
       copy.options = moved.values;
       copy.correctAnswer = moved.answer;
     }
     if (copy.partAOptions?.length && Array.isArray(copy.correctAnswer)) {
-      const moved = rotateTo(copy.partAOptions, copy.correctAnswer[0], LETTERS[cursor++ % 4]);
+      const moved = rotateTo(copy.partAOptions, copy.correctAnswer[0], LETTERS[positions[cursor++]]);
       copy.partAOptions = moved.values;
       copy.correctAnswer = [moved.answer, copy.correctAnswer[1]];
     }
     if (copy.partBOptions?.length && Array.isArray(copy.correctAnswer)) {
-      const moved = rotateTo(copy.partBOptions, copy.correctAnswer[1], LETTERS[cursor++ % 4]);
+      const moved = rotateTo(copy.partBOptions, copy.correctAnswer[1], LETTERS[positions[cursor++]]);
       copy.partBOptions = moved.values;
       copy.correctAnswer = [copy.correctAnswer[0], moved.answer];
     }
@@ -93,6 +97,14 @@ function slug(value: string): string {
 
 function buildEla(source: (typeof grade4Phase4Sources)[number]): { cat: Question[]; pt: Question[] } {
   const { testNumber, difficulty, literary, information, listening, pt: ptConfig, research, writingContexts } = source;
+  const measurement = [
+    "plant height", "walking distance", "sound level", "water temperature", "energy use",
+    "the width of a costume box", "the mass of a bag of flour", "the length of a trail",
+    "the height of a seedling", "the length of a wooden part", "the width of a photo",
+    "the water level", "the length of a stage curtain",
+  ][testNumber - 6];
+  const unit = ["centimeters", "meters", "decibels", "degrees Celsius", "kilowatt-hours",
+    "centimeters", "grams", "meters", "centimeters", "millimeters", "centimeters", "centimeters", "centimeters"][testNumber - 6];
   const catBase = 51000 + (testNumber - 6) * 2000;
   const ptBase = catBase + 100;
   const dok = difficulty === "easy"
@@ -152,12 +164,12 @@ function buildEla(source: (typeof grade4Phase4Sources)[number]): { cat: Question
     make(13, { ...infoFields, testType: "cat", target: "13", standard: "RI.4.5", type: "grid-match", questionText: `Match each part of “${information.title}” to the way it supports the explanation.`, gridRows: ["Three linked stages", `Definition of ${information.term}`, "Benefit and limitation"], gridColumns: ["Sequence", "Definition", "Balanced comparison"], gridSelection: { perRowMin: 1, perRowMax: 1, totalMin: 3, totalMax: 3 }, correctAnswer: ["0:0", "1:1", "2:2"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["0:0", "1:1", "2:2"] }, rubric: "1 point: All three matches.", points: 1, explanation: "Each feature has a different organizational purpose." }),
     make(14, { ...infoFields, testType: "cat", target: "14", standard: "L.4.5", type: "two-part", questionText: `The article compares ${information.subject} to ${information.comparison}.`, partAPrompt: "Part A: What does the comparison help explain?", partAOptions: options(["How connected stages or parts work together", "The exact size of every part", "Why measurements are unnecessary", "That the system never changes"]), partBPrompt: "Part B: What is one limit of the comparison?", partBOptions: options(["A comparison simplifies the real system.", "The comparison is a measured data table.", "The comparison proves one design is best.", "The comparison removes local conditions."]), correctAnswer: ["A", "A"], rubric: "1 point: Both parts.", points: 1, explanation: "The comparison clarifies a relationship but does not copy every detail." }),
     make(15, { ...infoFields, testType: "cat", target: "8,11", standard: "RI.4.1", type: "multi-select", selection: { min: 2, max: 2 }, questionText: `Choose one benefit and one limitation supported by “${information.title}.”`, options: options([information.benefit, information.limitation, "The approach has no cost or maintenance.", "The process is identical in every place."]), correctAnswer: ["A", "B"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["A", "B"] }, rubric: "1 point: A and B.", points: 1, explanation: "The article explicitly presents both the benefit and its limit." }),
-    make(16, { testType: "cat", target: "1b", standard: "W.4.3", type: "multiple-choice", questionText: `A student revises ${writingContexts[0]}. Which added sentence best advances the action and reveals a response?`, options: options(["After the unexpected change, Niko checked the time card and quietly moved the next group to the open station.", "The schedule used paper.", "Many events have schedules.", "The room had a ceiling."]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The sentence adds a specific action and character response." }),
-    make(17, { testType: "cat", target: "3b", standard: "W.4.2", type: "two-part", questionText: `Choose transitions for ${writingContexts[1]}.`, partAPrompt: "Part A: Which transition introduces a cause?", partAOptions: options(["Because the surface absorbed more water,", "At the same time,", "For example,", "In contrast,"]), partBPrompt: "Part B: Which transition introduces a result with a limitation?", partBOptions: options(["As a result, the flow slowed, although it did not stop.", "First, the title was printed.", "Meanwhile, every cause disappeared.", "In conclusion, no evidence was needed."]), correctAnswer: ["A", "A"], rubric: "1 point: Both transitions.", points: 1, explanation: "The transitions express cause, result, and qualification." }),
-    make(18, { testType: "cat", target: "6b", standard: "W.4.1", type: "multiple-choice", questionText: `Which claim best fits evidence about ${writingContexts[2]}?`, options: options(["The plan should begin with a limited schedule and a repair fund before expanding.", "The topic is interesting.", "Everyone must agree immediately.", "Costs and access should not be discussed."]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The claim is specific, qualified, and connected to decision evidence." }),
-    make(19, { testType: "cat", target: "8", standard: "L.4.3", type: "multiple-choice", questionText: `Which wording makes ${writingContexts[3]} most precise?`, options: options(["decreased by 2.6 centimeters at the marked center point", "changed a lot", "was different", "looked better"]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The measurement and location make the comparison precise." }),
-    make(20, { testType: "cat", target: "9", standard: "L.4.1", type: "two-part", questionText: `Revise the verb agreement in ${writingContexts[4]}: “Neither the folder nor the three charts ___ in the cabinet.”`, partAPrompt: "Part A: Choose the verb.", partAOptions: options(["belong", "belongs", "belonging", "has belonged"]), partBPrompt: "Part B: Which subject controls agreement?", partBOptions: options(["the nearer plural subject, three charts", "the singular word folder", "the word cabinet", "the word neither alone"]), correctAnswer: ["A", "A"], rubric: "1 point: Both parts.", points: 1, explanation: "With neither/nor, the verb agrees with the nearer subject." }),
-    make(21, { testType: "cat", target: "9", standard: "L.4.2", type: "multi-select", selection: { min: 2, max: 2 }, questionText: `Select the two edits needed in ${writingContexts[5]}: “Bring the notes, ruler and timer” Mei said, “then meet at the table.”`, options: options(["Add a comma after ruler.", "Add a comma after timer, before the closing quotation mark.", "Remove all quotation marks.", "Lowercase Mei."]), correctAnswer: ["A", "B"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["A", "B"] }, rubric: "1 point: A and B.", points: 1, explanation: "The series and dialogue tag both need commas." }),
+    make(16, { testType: "cat", target: "1b", standard: "W.4.3", type: "multiple-choice", questionText: `A student revises ${writingContexts[0]}. In this scene, a station closes while Niko is guiding visitors. Which added sentence best advances the action and reveals a response?`, options: options(["After the unexpected change, Niko checked the time card and quietly moved the next group to the open station.", "The schedule used paper.", "Many events have schedules.", "The room had a ceiling."]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The sentence adds a specific action and character response." }),
+    make(17, { testType: "cat", target: "3b", standard: "W.4.2", type: "two-part", questionText: `A student is practicing transitions before drafting ${writingContexts[1]}. Use these examples about rainwater.`, partAPrompt: "Part A: Which transition introduces a cause?", partAOptions: options(["Because the surface absorbed more water,", "At the same time,", "For example,", "In contrast,"]), partBPrompt: "Part B: Which transition introduces a result with a limitation?", partBOptions: options(["As a result, the flow slowed, although it did not stop.", "First, the title was printed.", "Meanwhile, every cause disappeared.", "In conclusion, no evidence was needed."]), correctAnswer: ["A", "A"], rubric: "1 point: Both transitions.", points: 1, explanation: "The transitions express cause, result, and qualification." }),
+    make(18, { testType: "cat", target: "6b", standard: "W.4.1", type: "multiple-choice", questionText: `For ${writingContexts[2]}, a survey shows strong interest but the budget covers only a short trial and repairs. Which claim fits both findings?`, options: options(["The plan should begin with a limited schedule and a repair fund before expanding.", "The topic is interesting.", "Everyone must agree immediately.", "Costs and access should not be discussed."]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The claim is specific, qualified, and connected to decision evidence." }),
+    make(19, { testType: "cat", target: "8", standard: "L.4.3", type: "multiple-choice", questionText: `A student records a change in ${measurement}. Which wording gives both the amount of change and when it happened?`, options: options([`decreased by ${testNumber + 1} ${unit} between the first and second checks`, "changed a lot", "was different", "looked better"]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The number, unit and timing make the comparison precise." }),
+    make(20, { testType: "cat", target: "9", standard: "L.4.1", type: "two-part", questionText: `While editing a report about ${information.subject}, check this sentence. “Neither the folder nor the three charts ___ in the cabinet.”`, partAPrompt: "Part A: Choose the verb.", partAOptions: options(["belong", "belongs", "belonging", "has belonged"]), partBPrompt: "Part B: Which subject controls agreement?", partBOptions: options(["the nearer plural subject, three charts", "the singular word folder", "the word cabinet", "the word neither alone"]), correctAnswer: ["A", "A"], rubric: "1 point: Both parts.", points: 1, explanation: "With neither/nor, the verb agrees with the nearer subject." }),
+    make(21, { testType: "cat", target: "9", standard: "L.4.2", type: "multi-select", selection: { min: 2, max: 2 }, questionText: `Use a comma before the last item in a list. Select the two edits needed in ${writingContexts[5]}: “Bring the notes, ruler and timer” Mei said, “then meet at the table.”`, options: options(["Add a comma after ruler.", "Add a comma after timer, before the closing quotation mark.", "Remove all quotation marks.", "Lowercase Mei."]), correctAnswer: ["A", "B"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["A", "B"] }, rubric: "1 point: A and B.", points: 1, explanation: "The series and dialogue tag both need commas." }),
     make(22, { ...audioA, testType: "cat", target: "4", standard: "SL.4.2", type: "multiple-choice", questionText: `What main idea does “${listening[0].title}” develop?`, options: options([`A fair investigation of ${listening[0].subject} controls conditions, measures results, and limits its conclusion.`, "One trial proves every full-size result.", "The changed variable should also be held constant.", "Unexpected results should be erased."]), correctAnswer: "A", rubric: "1 point: A.", points: 1, explanation: "The presentation connects a focused variable, controls, repeated data, and a limited conclusion." }),
     make(23, { ...audioA, testType: "cat", target: "4", standard: "SL.4.2", type: "multi-select", selection: { min: 2, max: 2 }, questionText: `Which two conditions are kept the same in “${listening[0].title}”?`, options: options([listening[0].controls[0], listening[0].controls[1], listening[0].changedVariable, listening[0].measurements[1]]), correctAnswer: ["A", "B"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["A", "B"] }, rubric: "1 point: A and B.", points: 1, explanation: "Those are the two named controls." }),
     make(24, { ...audioA, testType: "cat", target: "4", standard: "SL.4.3", type: "two-part", questionText: `Evaluate the conclusion in “${listening[0].title}.”`, partAPrompt: "Part A: Which conclusion is supported?", partAOptions: options([listening[0].conclusion, "The model proves every real system behaves the same way.", "The controls caused the changed variable.", "One unusual result makes all trials useless."]), partBPrompt: "Part B: Which detail most limits the conclusion?", partBOptions: options([listening[0].limitation, listening[0].controls[0], listening[0].measurements[0], "The team used a notebook."]), correctAnswer: ["A", "A"], rubric: "1 point: Both conclusion and limitation.", points: 1, explanation: "The conclusion fits the trials and remains limited to the model." }),
@@ -194,15 +206,11 @@ function buildEla(source: (typeof grade4Phase4Sources)[number]): { cat: Question
       explanation: "Source 1 explains the idea, Source 2 states requirements, and Source 3 reports pilot evidence.", provenance: ptProvenance,
     },
     {
-      ...ptShared, id: ptBase + 3, grade: 4, subject: "ela", practiceTest: testNumber, testType: "pt", claim: 2, target: "7", dok: 4, standard: "W.4.1", type: "extended-writing",
-      studentDirections: `Write an opinion for the planning group. You may support, oppose, or recommend a conditional/phased approach to ${ptConfig.issue}. Use accurate evidence from more than one source, address competing evidence or a limitation, and preserve every stated access and safety requirement.`,
-      questionText: `What should the planning group decide about ${ptConfig.issue}, and how should the decision be carried out? Write a well-organized source-based opinion.`,
-      correctAnswer: "Responses vary and are scored with the 4-4-2 opinion-writing rubric.", scoringRule: { kind: "manual-rubric" },
-      rubric: "10 points: Organization/Purpose 0–4, Evidence/Elaboration 0–4, Conventions 0–2. NS applies to blank, copied, off-topic, or non-English responses that cannot be scored.", points: 10,
-      explanation: "A strong response states a defensible position, integrates multiple sources, addresses competing evidence, and preserves required conditions.", provenance: ptProvenance,
+      ...ptShared, id: ptBase + 3, grade: 4, subject: "ela", practiceTest: testNumber, testType: "pt", claim: 2, dok: 4, type: "extended-writing",
+      ...fullWrite(testNumber), provenance: ptProvenance,
     },
   ];
-  return { cat: balanceSingleAnswerPositions(cat), pt };
+  return { cat: balanceSingleAnswerPositions(cat).map(optionRubric), pt };
 }
 
 export const grade4Phase4ElaBanks = new Map(grade4Phase4Sources.map((source) => [source.testNumber, buildEla(source)]));

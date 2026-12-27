@@ -63,7 +63,7 @@ describe("Phase 2 architecture contracts", () => {
     });
     expect(valid.errors).toEqual([]);
     expect(valid.record?.awardedPoints).toBe(9);
-    expect(valid.record?.rubricVersion).toBe("g4-ela-pt-full-write-v1");
+    expect(valid.record?.rubricVersion).toBe("g4-ela-pt-full-write-v2");
 
     const invalid = createManualScore(rubric, {
       traits: { organizationPurpose: 5, evidenceElaboration: 0, conventions: 0 },

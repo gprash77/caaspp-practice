@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { answerStarSession, createStarSession, isStarSession, pauseStarSession, remainingStarSeconds, resumeStarSession, starChoices, starSessionItems, summarizeStar, type StarSession, type StarSubject } from '@/lib/star-practice';
 import s from './star.module.css';
-const STORE = 'star-practice:grade4:v2';
+const STORE = 'star-practice:grade4:v3';
 export default function StarPractice() {
   const [subject, setSubject] = useState<StarSubject>('reading');
   const [formId, setFormId] = useState('reading-adaptive');
@@ -16,13 +16,22 @@ export default function StarPractice() {
   const [clock, setClock] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    try {
-      const raw: unknown = JSON.parse(localStorage.getItem(STORE) || '{}');
-      if (raw && typeof raw === 'object' && !Array.isArray(raw)) setSessions(Object.fromEntries(Object.entries(raw).filter(([key, value]) => isStarSession(value) && key === value.formId)));
-    } catch { /* A damaged local notebook can be replaced with a fresh one. */ }
-    setReady(true);
+    const read = window.setTimeout(() => {
+      try {
+        const raw: unknown = JSON.parse(localStorage.getItem(STORE) || '{}');
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          setSessions(Object.fromEntries(Object.entries(raw).filter(([key, value]) => isStarSession(value) && key === value.formId)));
+        }
+      } catch { /* A damaged local notebook can be replaced with a fresh one. */ }
+      setReady(true);
+    }, 0);
+    return () => window.clearTimeout(read);
   }, []);
-  useEffect(() => { if (ready) try { localStorage.setItem(STORE, JSON.stringify(sessions)); } catch { setSavingError(true); } }, [sessions, ready]);
+  useEffect(() => {
+    if (!ready) return;
+    try { localStorage.setItem(STORE, JSON.stringify(sessions)); }
+    catch { queueMicrotask(() => setSavingError(true)); }
+  }, [sessions, ready]);
   const form = starChoices.find(form => form.id === formId)!;
   const active = sessions[formId];
   const items = starSessionItems(active ?? { formId, answers: [] });
@@ -59,9 +68,12 @@ export default function StarPractice() {
     const interval = setInterval(() => setClock(Date.now()), 250);
     return () => clearInterval(interval);
   }, [screen, active?.secondsPerItem, feedback, finished]);
-  const remaining = active ? remainingStarSeconds(active, clock || Date.now()) : 0;
+  const remaining = active ? remainingStarSeconds(active, clock) : 0;
   useEffect(() => {
-    if (screen === 'test' && active?.secondsPerItem && active.deadline !== null && remaining === 0 && !feedback && !finished) submit(true);
+    if (screen === 'test' && active?.secondsPerItem && active.deadline !== null && remaining === 0 && !feedback && !finished) {
+      const timeout = window.setTimeout(() => submit(true), 0);
+      return () => window.clearTimeout(timeout);
+    }
   });
   const summary = active ? summarizeStar(active) : null;
   return <main className={`${s.shell} ${zoom ? s.large : ''}`}>
@@ -72,7 +84,7 @@ export default function StarPractice() {
       <div className={s.notice}><strong>Practice companion:</strong> Built around published STAR skills and sample formats. Adaptive practice uses three approximate levels and does not reproduce Renaissance’s testing algorithm or official scores. Easy builds foundations, Medium focuses on grade 4, and Hard adds extension skills.</div>
       <section className={s.card}><h2>Choose your test</h2><div className={s.subjects} role="group" aria-label="Subject">{(['reading', 'math'] as const).map(value => <button key={value} aria-pressed={subject === value} className={subject === value ? s.active : ''} onClick={() => { setSubject(value); setFormId(`${value}-adaptive`); }}>{value === 'reading' ? 'STAR Reading practice' : 'STAR Math practice'}</button>)}</div>
         <label className={s.label} htmlFor="star-form">Practice test</label><select id="star-form" value={formId} onChange={event => setFormId(event.target.value)}>{starChoices.filter(form => form.subject === subject).map(form => <option key={form.id} value={form.id}>{form.title} · {form.difficulty === 'adaptive' ? 'Adjusts after each answer' : form.difficulty[0].toUpperCase() + form.difficulty.slice(1)} · 34 questions</option>)}</select>
-        <p>{subject === 'reading' ? 'Vocabulary, comprehension, literary text, author’s craft, and argument. Each question includes its own text.' : 'Numbers and operations, algebra, geometry and measurement, and data. Tables and diagrams are included. Use scratch paper; no calculator.'}</p>
+        <p>{subject === 'reading' ? 'Vocabulary, comprehension, literary text, author’s craft, and argument. The three fixed levels use different passages. Adaptive practice draws from these same forms.' : 'Numbers and operations, algebra, geometry and measurement, and data. Tables and diagrams are included. Use scratch paper; no calculator.'}</p>
         <label className={s.label} htmlFor="star-pacing">Practice pacing for a new attempt</label>
         <select id="star-pacing" value={seconds} onChange={event => setSeconds(Number(event.target.value) as StarSession['secondsPerItem'])}><option value={0}>Untimed</option><option value={120}>2 minutes per question</option><option value={180}>3 minutes per question</option><option value={240}>4 minutes per question</option></select>
         <small>Home practice settings, not verified SFUSD time limits. At zero, your selected answer is submitted; an unanswered question is marked unanswered. Use Pause to stop the timer before leaving. Existing attempts keep their pacing.</small>
@@ -82,7 +94,7 @@ export default function StarPractice() {
       </section>
       <section className={s.card}><h2>Before you begin</h2><ol><li>Find a quiet place and have scratch paper ready for math.</li><li>Read the question and all choices. You may change a choice before selecting Next.</li><li>After you enter an answer, it is locked for this attempt. You can review it when finished.</li><li>Adaptive practice starts at Medium, moves up one level after a correct answer and down after a missed answer, and stays within three levels. Hard questions can include skills beyond grade 4. It is normal to find some questions difficult.</li></ol><p>Use the Pause button to return to test selection; resume the same form on this browser. On the school assessment, follow the teacher’s instructions and assigned accommodations.</p></section>
       <section className={s.card}><h2>How this compares with STAR</h2><ul><li>34 questions, one answer at a time, with answers locked after Next.</li><li>Reading uses sentence completion and short, standalone texts; math includes computations, word problems, tables, and a labeled diagram.</li><li>Five published Reading categories and four Math categories are represented. Our question counts are a practice design, not an official grade 4 blueprint.</li><li>Adaptive practice changes levels, but uses a small original bank shared with the fixed tests. Repeating these forms measures familiarity as well as skill.</li><li>Results help choose what to study. They do not measure nationally normed achievement or predict school scores. Scores across different adaptive routes are not directly comparable.</li></ul></section>
-      <details className={s.sources}><summary>About STAR & sources</summary><p><Link href="/alignment">Read the parent source and accuracy review →</Link></p><p>SFUSD lists Star Reading and Star Math for this grade. The November 13 school announcement explains that STAR may include domains not yet taught in class. Use these practice results to choose skills to discuss, alongside classroom work.</p><ul><li><a href="https://www.renaissance.com/products/assessment/star-assessments/star-reading/" target="_blank" rel="noreferrer">Renaissance Reading categories and sample questions</a></li><li><a href="https://www.renaissance.com/products/assessment/star-assessments/star-math/" target="_blank" rel="noreferrer">Renaissance Math categories and sample questions</a></li><li><a href="https://www.sfusd.edu/vi/node/12968" target="_blank" rel="noreferrer">SFUSD STAR assessment guidance</a></li><li><a href="https://www.sfusd.edu/rpa-dept/assessing-student-learning" target="_blank" rel="noreferrer">SFUSD assessment information for families</a></li><li><a href="https://star-help.renaissance.com/hc/en-us/articles/12039339363227-Taking-a-Star-Reading-Test" target="_blank" rel="noreferrer">Renaissance: taking Star Reading</a></li><li><a href="https://star-help.renaissance.com/hc/en-us/articles/11233182953499-What-Is-Star-Math" target="_blank" rel="noreferrer">Renaissance: Star Math overview</a></li></ul><p>This revised edition starts a fresh practice record. Older browser records are preserved separately and are not scored against the revised questions. Original practice content. Not affiliated with or endorsed by Renaissance or SFUSD. Real test settings and question counts vary by version. Reviewed November 14, 2026.</p></details>
+      <details className={s.sources}><summary>About STAR & sources</summary><p><Link href="/alignment">Read the parent source and accuracy review →</Link></p><p>SFUSD lists Star Reading and Star Math for this grade. The November 13 school announcement explains that STAR may include domains not yet taught in class. Use these practice results to choose skills to discuss, alongside classroom work.</p><ul><li><a href="https://www.renaissance.com/products/assessment/star-assessments/star-reading/" target="_blank" rel="noreferrer">Renaissance Reading categories and sample questions</a></li><li><a href="https://www.renaissance.com/products/assessment/star-assessments/star-math/" target="_blank" rel="noreferrer">Renaissance Math categories and sample questions</a></li><li><a href="https://www.sfusd.edu/vi/node/12968" target="_blank" rel="noreferrer">SFUSD STAR assessment guidance</a></li><li><a href="https://www.sfusd.edu/rpa-dept/assessing-student-learning" target="_blank" rel="noreferrer">SFUSD assessment information for families</a></li><li><a href="https://star-help.renaissance.com/hc/en-us/articles/12039339363227-Taking-a-Star-Reading-Test" target="_blank" rel="noreferrer">Renaissance: taking Star Reading</a></li><li><a href="https://star-help.renaissance.com/hc/en-us/articles/11233182953499-What-Is-Star-Math" target="_blank" rel="noreferrer">Renaissance: Star Math overview</a></li></ul><p>This revised edition starts a fresh practice record. Older browser records are preserved separately and are not scored against the revised questions. Original practice content. Not affiliated with or endorsed by Renaissance or SFUSD. Real test settings and question counts vary by version. Reviewed December 27, 2026.</p></details>
     </div>}
     {screen === 'test' && active && <div className={s.testing}>
       <div className={s.toolbar}><span>{form.subject === 'reading' ? 'Reading' : 'Math'} · {form.title} · {form.difficulty}</span><div><button aria-pressed={zoom} onClick={() => setZoom(!zoom)}>Text size {zoom ? '−' : '+'}</button><button onClick={pause}>Pause · save & exit</button></div></div>

@@ -70,12 +70,27 @@ function result(earnedPoints: number, maxPoints: number, manual = false): ScoreR
   };
 }
 
+// Preserve format-specific prompts such as decimal-only and improper-fraction fields.
+function grade4ValueMatches(expected: string, input: string) {
+  const value = normalizeAnswer(input);
+  if (/^\d{1,2}:\d{2}/.test(expected)) {
+    if (!/^\d{1,2}:\d{2}(?:\s*[ap]\.?m\.?)?$/.test(value)) return false;
+    const period = expected.match(/[ap]\.m\./)?.[0] ?? "";
+    return parseClockTime(/[ap]/.test(value) ? value : value + period) === parseClockTime(expected);
+  }
+  if (!/^\d/.test(expected) || (value.includes(",") && !/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(value))) return false;
+  const target = parseNumericExpression(expected);
+  return target !== null && parseNumericExpression(value) === target;
+}
+
 function orderedFieldsMatch(question: Question, userAnswer: string | string[]): boolean {
   if (!Array.isArray(userAnswer) || !Array.isArray(question.correctAnswer)) return false;
   const expectedLength = question.responseFields?.length ?? question.correctAnswer.length;
   if (userAnswer.length !== expectedLength || question.correctAnswer.length !== expectedLength) return false;
   return question.correctAnswer.every((correct, index) => {
-    const accepted = question.responseFields?.[index]?.acceptedAnswers ?? [correct];
+    const field = question.responseFields?.[index];
+    if (question.grade === 4 && !field?.acceptedAnswers && grade4ValueMatches(correct, userAnswer[index] ?? "")) return true;
+    const accepted = field?.acceptedAnswers ?? [correct];
     return accepted.some((answer) => normalizeAnswer(answer) === normalizeAnswer(userAnswer[index] ?? ""));
   });
 }
@@ -85,7 +100,7 @@ function parseClockTime(value: string): number | null {
   if (!match) return null;
   let hour = Number(match[1]);
   const minute = Number(match[2] ?? "0");
-  if (hour > 12 || minute > 59) return null;
+  if (hour < 1 || hour > 12 || minute > 59) return null;
   const period = match[3]?.replaceAll(".", "");
   if (period === "pm" && hour < 12) hour += 12;
   if (period === "am" && hour === 12) hour = 0;
@@ -231,7 +246,10 @@ export function scoreResponse(question: Question, userAnswer: string | string[])
 
   if (question.scoringRule?.kind === "numeric-equivalent") {
     if (typeof userAnswer !== "string") return result(0, question.points);
-    const value = parseNumericExpression(userAnswer);
+    const format = question.scoringRule.format;
+    if (format === "decimal" && !/^\d*\.\d+$/.test(userAnswer.trim())) return result(0, question.points);
+    if (format === "fraction" && !/[\/¼½¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/.test(userAnswer)) return result(0, question.points);
+    const value = parseNumericExpression(userAnswer.trim().replace(/^\./, "0."));
     const tolerance = question.scoringRule.tolerance ?? 1e-9;
     const valid = value !== null && question.scoringRule.acceptedValues.some(
       (expected) => Math.abs(value - expected) <= tolerance
@@ -312,6 +330,8 @@ function checkAnswerLegacy(question: Question, userAnswer: string | string[]): b
   }
 
   if (typeof userAnswer === "string") {
+    if (question.grade === 4 && question.subject === "math" && question.type === "text-input" &&
+        !/enter a decimal/i.test(question.questionText) && grade4ValueMatches(correct, userAnswer)) return true;
     if (question.acceptedAnswers?.length) {
       return question.acceptedAnswers.some(
         (candidate) => normalizeAnswer(candidate) === normalizeAnswer(userAnswer)

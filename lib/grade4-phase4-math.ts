@@ -1,7 +1,8 @@
+import { answerPositions, optionRubric } from "./practice-options";
 import { expandedMathConfigs } from "./grade4-expanded-configs";
 import type { Question, ResponseConstraint } from "./questions";
 
-const BANK_VERSION = "2026-11-14.1";
+const BANK_VERSION = "2026-12-27.1";
 const LETTERS = "ABCDEFGH";
 
 type Difficulty = "easy" | "medium" | "hard";
@@ -56,7 +57,7 @@ function rotateOptions(question: Question): Question {
       label: LETTERS[index],
     }));
   };
-  const shift = question.id % 4;
+  const shift = (question.id + (question.practiceTest ?? 0)) % 4;
   const copy = { ...question };
   if (copy.options?.length) {
     const length = copy.options.length;
@@ -88,6 +89,8 @@ function rotateOptions(question: Question): Question {
 }
 
 function balanceSingleAnswerPositions(questions: Question[]): Question[] {
+  const count = questions.reduce((sum, q) => sum + (q.type === "two-part" ? 2 : q.type === "multiple-choice" ? 1 : 0), 0);
+  const positions = answerPositions(count, questions[0].id);
   let cursor = 0;
   const rotateTo = (
     values: { label: string; text: string }[],
@@ -105,17 +108,17 @@ function balanceSingleAnswerPositions(questions: Question[]): Question[] {
   return questions.map((question) => {
     const copy = { ...question };
     if (copy.options?.length && typeof copy.correctAnswer === "string") {
-      const moved = rotateTo(copy.options, copy.correctAnswer, LETTERS[cursor++ % 4]);
+      const moved = rotateTo(copy.options, copy.correctAnswer, LETTERS[positions[cursor++]]);
       copy.options = moved.values;
       copy.correctAnswer = moved.answer;
     }
     if (copy.partAOptions?.length && Array.isArray(copy.correctAnswer)) {
-      const moved = rotateTo(copy.partAOptions, copy.correctAnswer[0], LETTERS[cursor++ % 4]);
+      const moved = rotateTo(copy.partAOptions, copy.correctAnswer[0], LETTERS[positions[cursor++]]);
       copy.partAOptions = moved.values;
       copy.correctAnswer = [moved.answer, copy.correctAnswer[1]];
     }
     if (copy.partBOptions?.length && Array.isArray(copy.correctAnswer)) {
-      const moved = rotateTo(copy.partBOptions, copy.correctAnswer[1], LETTERS[cursor++ % 4]);
+      const moved = rotateTo(copy.partBOptions, copy.correctAnswer[1], LETTERS[positions[cursor++]]);
       copy.partBOptions = moved.values;
       copy.correctAnswer = [copy.correctAnswer[0], moved.answer];
     }
@@ -180,10 +183,10 @@ function buildMath(config: Phase4MathConfig): { cat: Question[]; pt: Question[] 
     make(6, { testType: "cat", domain: "NBT", target: "E", standard: "4.NBT.B.6", type: "two-part", questionText: `${dividend} ${objects[2]} are packed equally into groups of ${divisor}.`, partAPrompt: "Part A: How many complete groups can be made?", partAOptions: optionList([String(quotient), String(quotient + 1), String(remainder), String(divisor)]), partBPrompt: "Part B: What happens to the remaining amount?", partBOptions: optionList([`${remainder} remain after the complete groups.`, remainder === 0 ? "One item remains after the complete groups." : "There is no remainder.", `${divisor} remain.`, "The remainder creates another complete group."]), correctAnswer: ["A", "A"], rubric: "1 point: Both quotient and remainder interpretation are correct.", points: 1, explanation: `${dividend} ÷ ${divisor} = ${quotient} remainder ${remainder}.` }),
     make(7, { testType: "cat", domain: "OA", target: "A", standard: "4.OA.A.3", type: "multiple-choice", questionText: `At the ${setting}, ${12 + seed} trays each hold ${6 + seed} ${objects[0]}. Staff set aside ${8 + seed}. Which expression gives the number still available?`, options: optionList([`(${12 + seed} × ${6 + seed}) − ${8 + seed}`, `${12 + seed} × (${6 + seed} − ${8 + seed})`, `${12 + seed} + ${6 + seed} + ${8 + seed}`, `(${12 + seed} + ${6 + seed}) × ${8 + seed}`]), correctAnswer: "A", rubric: "1 point: Select the multiply-then-subtract expression.", points: 1, explanation: "Find the tray total, then subtract the set-aside amount." }),
     make(8, { testType: "cat", domain: "OA", target: "B", standard: "4.OA.B.4", type: "grid-match", questionText: `Classify each ${setting} count. Select every true description in its row.`, gridRows: ["29", "36", "41"], gridColumns: ["Prime", "Composite", "Multiple of 6"], gridSelection: { perRowMin: 1, perRowMax: 2, rowSelections: [{ min: 1, max: 1 }, { min: 2, max: 2 }, { min: 1, max: 1 }], totalMin: 4, totalMax: 4 }, correctAnswer: ["0:0", "1:1", "1:2", "2:0"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["0:0", "1:1", "1:2", "2:0"] }, rubric: "1 point: All four classifications.", points: 1, explanation: "29 and 41 are prime; 36 is composite and divisible by 6." }),
-    make(9, { testType: "cat", domain: "OA", target: "C", standard: "4.OA.C.5", type: "two-part", questionText: `A ${setting} pattern begins ${seed + 2}, ${seed + 7}, ${seed + 12}, ${seed + 17}.`, partAPrompt: "Part A: Which rule generates the pattern?", partAOptions: optionList(["Add 5.", "Multiply by 5.", "Add the term number.", "Subtract 5."]), partBPrompt: "Part B: What is the sixth term?", partBOptions: optionList([String(seed + 27), String(seed + 22), String((seed + 2) * 6), String(seed + 32)]), correctAnswer: ["A", "A"], rubric: "1 point: Both rule and sixth term.", points: 1, explanation: "Adding 5 repeatedly gives the sixth term." }),
+    make(9, { testType: "cat", domain: "OA", target: "C", standard: "4.OA.C.5", type: "two-part", questionText: `A ${setting} pattern begins ${seed + 2}, ${seed + 7}, ${seed + 12}, ${seed + 17}.`, partAPrompt: "Part A: Which rule generates the pattern?", partAOptions: optionList(["Add 5.", "Multiply by 5.", "Add the term number.", "Subtract 5."]), partBPrompt: "Part B: What is the sixth term?", partBOptions: optionList([String(seed + 27), String(seed + 22), String(seed + 17), String(seed + 32)]), correctAnswer: ["A", "A"], rubric: "1 point: Both rule and sixth term.", points: 1, explanation: "Adding 5 repeatedly gives the sixth term." }),
     make(10, { testType: "cat", domain: "OA", target: "A", standard: "4.OA.A.1", type: "multiple-choice", questionText: `One ${setting} shelf holds ${4 + seed} ${objects[3]}. Another holds ${3 + seed} times as many. Which equation finds the second amount?`, options: optionList([`${4 + seed} × ${3 + seed} = □`, `${4 + seed} + ${3 + seed} = □`, `${4 + seed} − ${3 + seed} = □`, `${4 + seed} ÷ ${3 + seed} = □`]), correctAnswer: "A", rubric: "1 point: Select the multiplicative comparison.", points: 1, explanation: "Times as many indicates multiplication." }),
     make(11, { testType: "cat", domain: "NF", target: "F", standard: "4.NF.A.2", type: "multi-select", selection: { min: 2, max: 2 }, questionText: `Two ${setting} teams compare 5/6 and 7/9. Select the two valid comparison methods.`, options: optionList(["Use denominator 18: 15/18 is greater than 14/18.", "Compare cross-products: 5 × 9 is greater than 7 × 6.", "The fraction with denominator 9 is always greater.", "Subtract both denominators from 10."]), correctAnswer: ["A", "B"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["A", "B"] }, rubric: "1 point: Select both valid methods.", points: 1, explanation: "Common denominators and cross-products both show 5/6 > 7/9." }),
-    make(12, { testType: "cat", domain: "NF", target: "G", standard: "4.NF.B.3", type: "text-input", questionText: `A ${setting} strip is 3 1/4 units long. A piece 1 3/4 units is used. How much remains? Enter a fraction or mixed number.`, correctAnswer: "1 1/2", acceptedAnswers: ["1 1/2", "3/2", "1.5"], scoringRule: { kind: "numeric-equivalent", acceptedValues: [1.5] }, rubric: "1 point: Any value equivalent to 1 1/2.", points: 1, explanation: "3 1/4 − 1 3/4 = 1 1/2." }),
+    make(12, { testType: "cat", domain: "NF", target: "G", standard: "4.NF.B.3", type: "text-input", questionText: `A ${setting} strip is 3 1/4 units long. A piece 1 3/4 units is used. How much remains? Enter a fraction or mixed number.`, correctAnswer: "1 1/2", acceptedAnswers: ["1 1/2", "3/2"], scoringRule: { kind: "numeric-equivalent", format: "fraction", acceptedValues: [1.5] }, rubric: "1 point: A fraction or mixed number equivalent to 1 1/2.", points: 1, explanation: "3 1/4 − 1 3/4 = 1 1/2." }),
     make(13, { testType: "cat", domain: "NF", target: "H", standard: "4.NF.B.4", type: "two-part", questionText: `A ${setting} collection contains ${32 + seed * 8} ${objects[0]}. Three eighths are marked for review.`, partAPrompt: "Part A: How many are marked?", partAOptions: optionList([String(((32 + seed * 8) / 8) * 3), String((32 + seed * 8) / 8), String((32 + seed * 8) * 3), String(32 + seed * 8 - 3)]), partBPrompt: "Part B: Which expression matches the reasoning?", partBOptions: optionList([`(${32 + seed * 8} ÷ 8) × 3`, `${32 + seed * 8} ÷ 3`, `${32 + seed * 8} + 8 + 3`, `(${32 + seed * 8} − 8) × 3`]), correctAnswer: ["A", "A"], rubric: "1 point: Both amount and expression.", points: 1, explanation: "Find one eighth, then multiply by 3." }),
     make(14, { testType: "cat", domain: "NF", target: "I", standard: "4.NF.C.6", type: "grid-match", questionText: `Match each ${setting} value to an equivalent decimal or fraction.`, gridRows: ["3/10", "47/100", "8/10"], gridColumns: ["0.30", "0.47", "0.80"], gridSelection: { perRowMin: 1, perRowMax: 1, totalMin: 3, totalMax: 3 }, correctAnswer: ["0:0", "1:1", "2:2"], scoringRule: { kind: "unordered-set", acceptedAnswers: ["0:0", "1:1", "2:2"] }, rubric: "1 point: All three matches.", points: 1, explanation: "Tenths and hundredths translate directly to decimal place values." }),
     make(15, { testType: "cat", domain: "NF", target: "I", standard: "4.NF.C.7", type: "two-part", questionText: `A ${setting} report compares 0.6 and 0.57.`, partAPrompt: "Part A: Which comparison is true?", partAOptions: optionList(["0.6 > 0.57", "0.6 < 0.57", "0.6 = 0.57", "The values cannot be compared."]), partBPrompt: "Part B: Which explanation is valid?", partBOptions: optionList(["Write 0.6 as 0.60; 60 hundredths is greater than 57 hundredths.", "A longer decimal is always greater.", "Six is less than fifty-seven.", "Trailing zeros change a decimal's value."]), correctAnswer: ["A", "A"], rubric: "1 point: Both comparison and reasoning.", points: 1, explanation: "0.60 is greater than 0.57." }),
@@ -224,7 +227,7 @@ function buildMath(config: Phase4MathConfig): { cat: Question[]; pt: Question[] 
     ptMake(4, { ...shared, testType: "pt", target: "PT4", standard: "4.OA.A.3", dok: 3, type: "short-answer", questionText: config.pt.q4.prompt, correctAnswer: config.pt.q4.exemplar, scoringRule: { kind: "manual-rubric" }, rubric: "2 points: Correct conclusion, accurate calculations, and evidence from the shared plan. 1 point: Partly correct reasoning or incomplete evidence. 0 points: Incorrect, irrelevant, insufficient, or blank.", points: 2, explanation: "Responses are evaluated for conclusion, calculation, and evidence." }),
     ptMake(5, { ...shared, testType: "pt", target: "PT5", standard: "4.OA.A.3/4.MD.A.2", dok: 4, type: "multi-input", responseFields: config.pt.q5.labels.map((label) => ({ label })), questionText: config.pt.q5.prompt, correctAnswer: config.pt.q5.sample, acceptedAnswers: config.pt.q5.alternate, scoringRule: { kind: "constraints", constraint: config.pt.q5.constraint }, rubric: "1 point: Any whole-number model satisfying every stated condition.", points: 1, explanation: config.pt.q5.explanation }),
   ];
-  return { cat: balanceSingleAnswerPositions(cat), pt };
+  return { cat: balanceSingleAnswerPositions(cat).map(optionRubric), pt };
 }
 
 const configs: Phase4MathConfig[] = [

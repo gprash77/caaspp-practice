@@ -1,5 +1,5 @@
 {
-  "bankVersion":"2026-07-22.1","reviewedOn":"2026-07-22","author":"CAASPP Practice Project","license":"Original companion content; all rights reserved for this project.",
+  "bankVersion":"2026-12-27.1","reviewedOn":"2026-12-27","author":"CAASPP Practice Project","license":"Original companion content; all rights reserved for this project.",
   "sections":[
     {"id":"g4-t5-math-cat","itemCount":31,"rawPoints":32,"sourcePackages":["original-independent-items"]},
     {"id":"g4-t5-math-pt","itemCount":5,"rawPoints":6,"sourcePackages":["community-water-station-delivery"]},

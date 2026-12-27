@@ -93,7 +93,7 @@ function grade4CompanionForm(
     testNumber,
     title: `Grade 4 Original Practice Test ${testNumber}`,
     origin: "original-companion",
-    bankVersion: testNumber === 4 || testNumber >= 6 ? "2026-11-14.1" : "2026-07-22.1",
+    bankVersion: "2026-12-27.1",
     responseSchemaVersion: "1",
     difficulty,
     available,

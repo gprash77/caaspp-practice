@@ -106,7 +106,7 @@ test('practice timer expires, preserves a selected answer, pauses and resumes', 
   await expect(page.getByText('Question 2 of 34', { exact: true })).toBeVisible();
   await page.clock.fastForward('02:01');
   await expect(page.getByText('Question 3 of 34', { exact: true })).toBeVisible();
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('star-practice:grade4:v2')!)['reading-adaptive']);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('star-practice:grade4:v3')!)['reading-adaptive']);
   expect(saved.answers).toEqual([first.answer, -1]);
   expect(saved.timedOut).toEqual([0, 1]);
 });
@@ -118,8 +118,8 @@ test('last timed question completes and old records cannot be graded against rev
   session.deadline = Date.now() - 1000;
   const legacy = { 'math-2': { formId: 'math-2', mode: 'check', answers: [0], draft: null } };
   await page.addInitScript(({ session, legacy }) => {
-    localStorage.setItem('star-practice:grade4:v1', JSON.stringify(legacy));
-    localStorage.setItem('star-practice:grade4:v2', JSON.stringify({
+    localStorage.setItem('star-practice:grade4:v2', JSON.stringify(legacy));
+    localStorage.setItem('star-practice:grade4:v3', JSON.stringify({
       'math-2': session,
       'reading-1': { ...session, formId: 'reading-1', answers: [99] }
     }));
@@ -134,7 +134,7 @@ test('last timed question completes and old records cannot be graded against rev
   await expect(page.getByText('33 / 34 correct')).toBeVisible();
   await page.getByRole('button', { name: 'Expand all explanations' }).click();
   await expect(page.getByText('Your answer: Not answered', { exact: true })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('star-practice:grade4:v1')!))).toEqual(legacy);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('star-practice:grade4:v2')!))).toEqual(legacy);
 });
 
 test('mobile math diagram and table include the complete stimulus without overflow', async ({ page }) => {
@@ -142,7 +142,7 @@ test('mobile math diagram and table include the complete stimulus without overfl
   const form = starForms.find(form => form.id === 'math-2')!;
   const session = createStarSession('math-2', 'check');
   session.answers = form.items.slice(0, 20).map(item => item.answer);
-  await page.addInitScript(session => localStorage.setItem('star-practice:grade4:v2', JSON.stringify({ 'math-2': session })), session);
+  await page.addInitScript(session => localStorage.setItem('star-practice:grade4:v3', JSON.stringify({ 'math-2': session })), session);
   await page.goto('/star');
   await page.getByRole('button', { name: 'STAR Math practice' }).click();
   await page.getByLabel('Practice test', { exact: true }).selectOption('math-2');

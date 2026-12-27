@@ -1,6 +1,6 @@
-# STAR companion alignment review — November 14, 2026
+# STAR companion alignment review — December 27, 2026
 
-Edition: `2026-11-alignment-2`. This is a source-informed practice companion, not a validated equivalent assessment or an official Renaissance product.
+Edition: `2026-12-reading-3`. This is a source-informed practice companion, not a validated equivalent assessment or an official Renaissance product.
 
 ## Evidence and scope
 
@@ -26,7 +26,7 @@ Each fixed form has 34 original questions with four choices, one keyed answer an
 
 Reading totals 34 across five categories; Math totals 34 across four categories. These counts are our coverage design, NOT an official test blueprint. The broad Math category includes probability in its name; probability is not included in this grade-focused bank. Scaled-graph questions give the entire key and symbol counts in words. Tables and the rectangle are rendered visually and accessibly, and retained in results.
 
-Every Reading form now has ten sentence-completion items followed by 24 different short texts with one question per text. Each text has an easy, medium and hard question; texts recur across fixed levels. Adaptive routes use a text only once. Fixed levels are learning variants rather than independent parallel tests. The former shared four-question passage sets and implausible standalone word lists were replaced.
+Each fixed Reading form has ten sentence completions and 24 standalone texts. Across the three levels all 72 passages are distinct. Medium keeps its original texts. Easy and Hard have new selections with their own questions, distractors and explanations. Adaptive sessions draw from the same bank, so a child who takes multiple routes may see familiar material. Browser storage uses v3 to keep earlier answers separate.
 
 ## Level review
 
@@ -34,14 +34,14 @@ Every Reading form now has ten sentence-completion items followed by 24 differen
 - Medium: grade 4 operations (including two-digit multiplication and one-digit division), like-denominator fractions and regrouping, tenths/hundredths, measurement, and supported reading inference.
 - Hard: more demanding reading analysis and vocabulary; larger computations, unlike-denominator fractions, fraction multiplication, decimal operations, volume, and selected extensions. Mean is explicitly defined because it is beyond grade 4. Hard does not claim that all its material should already have been taught.
 
-Reading difficulty varies mainly through vocabulary and the reasoning demanded by each question. Shared passages have not received Lexile measures, readability calibration, empirical item-difficulty estimates or child trials. Challenge questions are an exposure to harder work, not a measured grade-equivalent level.
+Reading difficulty varies mainly through vocabulary and the reasoning demanded by each question. The passages have not received Lexile measures, readability calibration, empirical item-difficulty estimates or child trials. Challenge questions are an exposure to harder work, not a measured grade-equivalent level.
 
 ## Experience and scoring
 
 - 34 locked, forward-only responses, with explanations withheld by default; optional immediate feedback.
 - Adaptive practice begins at Medium, goes one level up after correct and one down after incorrect, and is bounded at Easy/Hard. Category coverage is preserved slot-by-slot. This deterministic staircase is explicitly explained; it is NOT Renaissance CAT, item-response theory, or an ability estimate.
 - Optional 120/180/240-second per-item practice pacing, plus untimed. These are selectable home settings, not claimed official limits. The timer submits an existing selection at expiry; otherwise records an unanswered miss. Fifteen seconds or less is visually emphasized. Pause stops time; reload retains the deadline. Leaving without Pause does not stop it.
-- Paused work, selected choices, adaptive history and results persist on the same browser. This edition uses a separate v2 storage key so old answers cannot be silently applied to changed questions. Prior v1 data is left intact but is not shown against the new bank.
+- Paused work, selected choices, adaptive history and results persist on the same browser. This edition uses a separate v3 storage key so old answers cannot be silently applied to changed questions. Prior v1 and v2 data is left intact but is not shown against the new bank.
 - Raw correct counts, practice category counts, levels attempted and timeout indicators only. No scaled score, percentile, grade equivalent, school proficiency estimate, normative comparison, or comparison of raw scores across different adaptive routes.
 
 ## Fairness and release gate

@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-11-14.1",
+  "bankVersion": "2026-12-27.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "ff32d272a4bad636764a57c42e94b04c0de77c5d1542f8693a96ba7f2ab0d45b",
+      "canonicalSha256": "7ac0918bd256cdf9bedc49aa1a5f5f2b9003237db880d9450b1036c478e20101",
       "keys": [
         "650000",
         "B",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "440ee3fd4a56ee8f1efc42100bf5b14f23709a5c4e46f210d3139cee44228fcf",
+      "canonicalSha256": "5218819210282eafcd88671cf1d75eed5a9ef8c2e222477de25083a051a8d8d5",
       "keys": [
         "A",
         "B",
@@ -91,11 +91,11 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "ac9fd5ce8b15cf93b2c6a6bc6d3156b2374d54f144206e30bc897eb65b13b9bc",
+      "canonicalSha256": "e556adb52bbf858634036bff1b77f0482d45bf8f5857170b6d1c45cd3b5dfe6f",
       "keys": [
         "Source 1 explains possible causes of lunch-line delays and ways to test changes, while Source 2 gives requirements any plan must meet, such as accessible routes and enough time to eat.",
         "0:0|1:0|1:1|2:2",
-        "Responses will vary and are scored with the 4-4-2 opinion-writing rubric."
+        "Responses vary. Use the informational writing rubric."
       ]
     }
   },

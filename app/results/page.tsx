@@ -154,7 +154,7 @@ function ManualRubricForm({
   const [awardedPoints, setAwardedPoints] = useState(String(existing?.awardedPoints ?? 0));
   const [traits, setTraits] = useState<Record<string, string>>(
     rubric.kind === "traits"
-      ? Object.fromEntries(rubric.traits.map((trait) => [trait.id, String(existing?.traits?.[trait.id] ?? 0)]))
+      ? Object.fromEntries(rubric.traits.map((trait) => [trait.id, String(existing?.traits?.[trait.id] ?? "")]))
       : {}
   );
   const [errors, setErrors] = useState<string[]>([]);
@@ -221,7 +221,7 @@ function ManualRubricForm({
         onClick={() => {
           const outcome = createManualScore(rubric, {
             awardedPoints: Number(awardedPoints),
-            traits: Object.fromEntries(Object.entries(traits).map(([key, value]) => [key, Number(value)])),
+            traits: Object.fromEntries(Object.entries(traits).map(([key, value]) => [key, value === "" ? NaN : Number(value)])),
             noScore,
             scorerName,
             scorerRole,
@@ -286,7 +286,8 @@ function ResultsContent() {
         return;
       }
       const qResults: QuestionResult[] = attemptedQuestions.map((q) => {
-        const manualScore = record.manualScores[q.id];
+        const saved = record.manualScores[q.id];
+        const manualScore = saved?.rubricVersion === getManualRubric(data.grade, data.practiceTest, q.id)?.rubricVersion ? saved : undefined;
         const score = isManuallyScored(q)
           ? scoreFromManual(q, manualScore)
           : record.objectiveScores[q.id];

@@ -148,3 +148,15 @@ describe('STAR source alignment and adaptive routes', () => {
     }
   });
 });
+
+it('uses 72 distinct passages and checks all four choices on each of the 204 items', () => {
+  const texts = starForms.flatMap(f => f.items.flatMap(i => i.passage ? [i.passage] : []));
+  expect(new Set(texts).size).toBe(72);
+  for (const form of starForms) {
+    for (const [index, item] of form.items.entries()) for (let choice = 0; choice < 4; choice++) {
+      const answers = Array(index).fill(-1).concat(choice);
+      const score = summarizeStar({ ...createStarSession(form.id, 'check'), answers });
+      expect(score.correct, item.id).toBe(Number(choice === item.answer));
+    }
+  }
+});

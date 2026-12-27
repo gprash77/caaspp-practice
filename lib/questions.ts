@@ -169,7 +169,7 @@ export interface Question {
     | { kind: "exact" }
     | { kind: "ordered-fields" }
     | { kind: "unordered-set"; acceptedAnswers: string[] }
-    | { kind: "numeric-equivalent"; acceptedValues: number[]; tolerance?: number }
+    | { kind: "numeric-equivalent"; acceptedValues: number[]; tolerance?: number; format?: "decimal" | "fraction" }
     | { kind: "numeric-range"; greaterThan?: number; lessThan?: number; min?: number; max?: number; integer?: boolean }
     | { kind: "constraints"; constraint: ResponseConstraint }
     | { kind: "partial-credit"; tiers: { points: number; constraint: ResponseConstraint }[] }

@@ -9,9 +9,9 @@ test.describe("Homepage", () => {
     await expect(page.locator("h1")).toHaveText("CAASPP Practice Test");
   });
 
-  test("has grade selector defaulting to Grade 3", async ({ page }) => {
+  test("has grade selector defaulting to Grade 4", async ({ page }) => {
     const gradeSelect = page.locator("#grade");
-    await expect(gradeSelect).toHaveValue("3");
+    await expect(gradeSelect).toHaveValue("4");
   });
 
   test("has practice test selector with 18 options", async ({ page }) => {
@@ -22,6 +22,7 @@ test.describe("Homepage", () => {
   });
 
   test("practice test dropdown shows correct labels", async ({ page }) => {
+    await page.locator("#grade").selectOption("3");
     const options = page.locator("#practiceTest option");
     await expect(options.nth(0)).toHaveText("Test 1 (Original)");
     await expect(options.nth(1)).toHaveText("Test 2");
@@ -52,42 +53,42 @@ test.describe("Homepage", () => {
 
   test("clicking Math CAT navigates to test page with correct params", async ({ page }) => {
     await page.getByText("Mathematics — Computer Adaptive Test").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=math&type=cat&test=1/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=math&type=cat&test=1/);
   });
 
   test("selecting Test 2 then clicking navigates with test=2", async ({ page }) => {
     await page.locator("#practiceTest").selectOption("2");
     await page.getByText("Mathematics — Computer Adaptive Test").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=math&type=cat&test=2/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=math&type=cat&test=2/);
   });
 
   test("selecting Test 3 and ELA PT navigates correctly", async ({ page }) => {
     await page.locator("#practiceTest").selectOption("3");
     await page.getByText("ELA — Performance Task Segment").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=ela&type=pt&test=3/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=ela&type=pt&test=3/);
   });
 
   test("selecting Test 5 and ELA CAT navigates correctly", async ({ page }) => {
     await page.locator("#practiceTest").selectOption("5");
     await page.getByText("ELA — Computer Adaptive Test").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=ela&type=cat&test=5/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=ela&type=cat&test=5/);
   });
 
   test("selecting Test 6 and Math PT navigates correctly", async ({ page }) => {
     await page.locator("#practiceTest").selectOption("6");
     await page.getByText("Mathematics — Performance Task").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=math&type=pt&test=6/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=math&type=pt&test=6/);
   });
 
   test("selecting Test 15 and ELA PT navigates correctly", async ({ page }) => {
     await page.locator("#practiceTest").selectOption("15");
     await page.getByText("ELA — Performance Task Segment").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=ela&type=pt&test=15/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=ela&type=pt&test=15/);
   });
 
   test("selecting Test 18 and ELA CAT navigates correctly", async ({ page }) => {
     await page.locator("#practiceTest").selectOption("18");
     await page.getByText("ELA — Computer Adaptive Test").click();
-    await expect(page).toHaveURL(/\/test\?grade=3&subject=ela&type=cat&test=18/);
+    await expect(page).toHaveURL(/\/test\?grade=4&subject=ela&type=cat&test=18/);
   });
 });

@@ -42,6 +42,16 @@ const experiments = [
   { question: 'Does a finer screen catch more of the test particles?', variable: 'the screen opening size', controls: ['the particle mixture', 'the poured water amount'], readings: ['the coarse screen catching 4 test particles', 'the finer screen catching 15', 'a repeated fine-screen trial catching 14'], conclusion: 'the finer screen caught more of these test particles' },
   { question: 'Does string tension change how many spoken words listeners identify?', variable: 'the string tension', controls: ['the spoken word list', 'the distance between the cups'], readings: ['listeners identifying 10 words with a loose string', 'listeners identifying 18 with a taut string', 'listeners identifying 17 on a repeated taut-string trial'], conclusion: 'listeners identified more words with the taut string in these trials' },
 ] as const;
+const vocabulary = [
+  ["matching", "showing the same label on both records"],
+  ["next", "immediately following the step just completed"],
+  ["visible", "possible to see from the starting point"],
+  ["upright", "standing with the marked end at the top"],
+  ["compact", "small enough to fit in the sorting tray"],
+  ["original", "made at the time of the event"],
+  ["level", "even with the reference mark"],
+  ["immediate", "happening without a pause"],
+];
 const seeds = [7, 8, 9, 10, 11, 13, 14, 16];
 export const expandedSourceConfigs: Phase4SourceConfig[] = topics.map((topic, i) => {
   const [setting, character, partner, title, task, mistake] = topic, [infoTitle, subject, process, term, termMeaning, benefit, limitation, comparison] = processes[i];
@@ -50,7 +60,7 @@ export const expandedSourceConfigs: Phase4SourceConfig[] = topics.map((topic, i)
   const testNumber = i + 11, difficulty: Difficulty = i < 2 ? 'easy' : i < 5 ? 'medium' : 'hard';
   return {
     testNumber, difficulty,
-    literary: { title, character, partner, setting, task, mistake, preservedEvidence: 'The original mark and the time beside it showed exactly when the two records began to differ.', revision: 'They replaced the unclear instruction with numbered steps, a common reference, and a signal for repeating an uncertain observation.', word: 'consistent', wordMeaning: 'following the same rule from one observation to the next', theme: 'Honest records and clear shared directions can turn a mistake into a useful improvement.' },
+    literary: { title, character, partner, setting, task, mistake, preservedEvidence: 'The original mark and the time beside it showed exactly when the two records began to differ.', revision: 'They replaced the unclear instruction with numbered steps, a common reference, and a signal for repeating an uncertain observation.', word: vocabulary[i][0], wordMeaning: vocabulary[i][1], theme: 'Honest records and clear shared directions can turn a mistake into a useful improvement.' },
     information: { title: infoTitle, subject, process: [...process], term, termMeaning, benefit, limitation, comparison },
     listening: [
       { title: `Testing a ${['Cardboard Ramp', 'Shade Cover', 'Drainage Channel', 'Door Cushion', 'Soil Cover', 'Reflective Marker', 'Filter Screen', 'String Telephone'][i]}`, subject: `a classroom ${['ramp', 'shade', 'drainage', 'cushioning', 'soil-cover', 'visibility', 'filter', 'sound-transfer'][i]} model`, question: experiment.question, changedVariable: experiment.variable, controls: [...experiment.controls], measurements: [...experiment.readings], conclusion: experiment.conclusion, limitation: 'the model and these fictional practice observations do not establish safety or results for every real setting' },
@@ -58,11 +68,22 @@ export const expandedSourceConfigs: Phase4SourceConfig[] = topics.map((topic, i)
     ],
     pt: { title: ptTitle, issue, explanationFocus, requirements: requirements as [string, string, string], pilot: { scope: `a fictional center testing the idea for ${6 + i * 2} weeks with two groups`, resultA: 'completed activities increased during the second half of the pilot.', resultB: 'more participants described the arrangement as useful after a small adjustment.', concern: 'Staff needed more maintenance time than forecast, and one access route required adjustment before all participants could use it.', limitation: 'the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.' }, table: { rowHeader: 'Pilot measure', columns: ['First half', 'Second half'], rows: [{ label: 'Completed activities', values: [12 + i, 18 + i] }, { label: 'Weekly maintenance hours', values: [3 + i, 4 + i] }, { label: 'Accessible work areas after adjustment', values: ['4 of 4', '4 of 4'] }] } },
     research: [`${subject} methods`, `${issue} costs`, `${issue} outcomes`],
-    writingContexts: ['a revised sequence of directions', 'an explanation of linked stages', 'a planning-group opinion', 'a comparison using repeated observations', 'a sentence about a group of volunteers', 'a conversation about a revised plan']
+    writingContexts: [`a story set in ${setting}`, `an explanation of ${subject}`, `a proposal for ${issue}`, '', '', `a conversation at ${setting}`]
   };
 });
 export const expandedMathConfigs: Phase4MathConfig[] = expandedSourceConfigs.map((source, i) => {
-  const a = i < 2 ? 6 : i < 5 ? 8 : 18, b = i < 2 ? 4 : i < 5 ? 6 : 12;
+  const [a, b, loading, travel] = [
+    [6, 4, 12, 25], [8, 5, 15, 30], [9, 6, 16, 29], [12, 7, 19, 34],
+    [14, 9, 21, 23], [18, 12, 28, 37], [23, 14, 32, 46], [27, 16, 39, 48],
+  ][i];
+  const clock = (minutes: number) => {
+    const hour = Math.floor(minutes / 60);
+    return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${hour >= 12 ? 'p.m.' : 'a.m.'}`;
+  };
+  const start = 11 * 60 + 35;
+  const departure = clock(start + loading), arrival = clock(start + loading + travel);
+  const smallCount = 5 + (i % 3);
+  const load = 3 * a + smallCount * b;
   const am = 3 * a + 4 * b, pm = 3 * a + 2 * b, amMax = am + 2 * b, pmMax = pm + 2 * b;
   const hard = source.difficulty === 'hard', testNumber = source.testNumber;
   const constraint = { kind: 'all' as const, constraints: [
@@ -80,8 +101,8 @@ export const expandedMathConfigs: Phase4MathConfig[] = expandedSourceConfigs.map
     table: { rowHeader: 'Station', columns: ['Starting supplies', 'Morning delivery minimum', 'Afternoon delivery minimum'], rows: [{ label: 'A', values: [`2 × ${a} kg + 1 × ${b} kg`, `${a + b} kg`, `${a} kg`] }, { label: 'B', values: [`1 × ${a} kg + 3 × ${b} kg`, `${a + 2 * b} kg`, `${a + b} kg`] }, { label: 'C', values: [`3 × ${b} kg`, `${a + b} kg`, `${a + b} kg`] }] },
     q1: { prompt: 'What is the starting mass at Station A, in kilograms?', answer: String(2 * a + b), explanation: `2 × ${a} + ${b} = ${2 * a + b} kg.` },
     q2: { prompt: hard ? `Station B uses ${b} kg. Enter its starting mass in grams, then its remaining mass in kilograms.` : `Station B uses ${b} kg. Enter its starting and remaining masses in kilograms.`, labels: [hard ? 'Starting grams' : 'Starting kilograms', 'Remaining kilograms'], answers: [String((a + 3 * b) * (hard ? 1000 : 1)), String(a + 2 * b)], explanation: `Station B starts with ${a + 3 * b} kg (${(a + 3 * b) * 1000} g); subtract ${b} kg to leave ${a + 2 * b} kg.` },
-    q3: { prompt: 'Loading begins at 11:35 a.m. It takes 18 minutes, followed by 27 minutes of travel. Enter the departure and arrival times.', labels: ['Departure', 'Arrival'], answers: ['11:53 a.m.', '12:20 p.m.'], explanation: '11:35 plus 18 minutes is 11:53 a.m.; 27 minutes later is 12:20 p.m.' },
-    q4: { prompt: `A planner puts 3 large and 6 small packages on the morning cart and says the load is legal with at least ${b} kg of spare capacity. Evaluate both parts of the claim.`, exemplar: `The load is 3 × ${a} + 6 × ${b} = ${amMax} kg. It is legal but exactly equals the capacity, leaving 0 kg, so the spare-capacity claim is false.` },
+    q3: { prompt: `Loading begins at 11:35 a.m. It takes ${loading} minutes, followed by ${travel} minutes of travel. Enter the departure and arrival times.`, labels: ['Departure', 'Arrival'], answers: [departure, arrival], explanation: `Adding ${loading} minutes to 11:35 a.m. gives ${departure} Add ${travel} minutes to reach ${arrival}` },
+    q4: { prompt: `A planner puts 3 large and ${smallCount} small packages on the morning cart and says the load is legal with at least ${b} kg of spare capacity. Evaluate both parts of the claim.`, exemplar: `The load is 3 × ${a} + ${smallCount} × ${b} = ${load} kg. The limit is ${amMax} kg. ${load > amMax ? "It exceeds the limit, so both claims are false." : load === amMax ? "It is legal but has no spare capacity." : "Both claims are true. The remaining capacity is " + b + " kg."}` },
     q5: { prompt: `Plan both deliveries. Enter morning large, morning small, afternoon large, and afternoon small package counts. Meet the table’s total minimums: morning ${am}–${amMax} kg and afternoon ${pm}–${pmMax} kg. Use at least 4 large and 5 small packages across both trips. All counts must be nonnegative whole numbers.`, labels: ['Morning large', 'Morning small', 'Afternoon large', 'Afternoon small'], sample: ['3', '4', '3', '2'], alternate: ['3', '5', '3', '3'], constraint, explanation: `Morning 3 × ${a} + 4 × ${b} = ${am} kg; afternoon 3 × ${a} + 2 × ${b} = ${pm} kg. This meets the delivery minimums and capacities and uses 6 large and 6 small packages.` }
   } };
 });

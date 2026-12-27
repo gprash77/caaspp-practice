@@ -1,6 +1,6 @@
 import type { Question } from "./questions";
 
-const BANK_VERSION="2026-07-22.1";
+const BANK_VERSION="2026-12-27.1";
 type Item=Omit<Question,"grade"|"subject"|"practiceTest"|"provenance">;
 const options=(texts:string[])=>texts.map((text,index)=>({label:"ABCDEF"[index],text}));
 function item(value:Item):Question{return{...value,grade:4,subject:"math",practiceTest:5,provenance:{sourceId:value.testType==="pt"?"g4-t5-math-pt-water-delivery":`g4-t5-math-cat-${value.id}`,origin:"original",author:"CAASPP Practice Project",license:"Original companion content; all rights reserved for this project.",reviewedAt:"2026-07-22"}};}

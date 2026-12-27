@@ -61,3 +61,84 @@ describe('Independent grade 4 content regressions', () => {
     }
   });
 });
+
+import { createManualScore, getManualRubric } from '../lib/manual-rubrics';
+import { writingGenre } from '../lib/grade4-writing';
+import { getAssessmentManifest } from '../lib/assessment-manifest';
+
+describe('January form and scoring review', () => {
+  it('matches writing tasks to rubrics and covers all three purposes at each level', () => {
+    const genres = new Map<string, Set<string>>();
+    for (let n = 1; n <= 18; n++) {
+      const essay = getQuestions(4, 'ela', 'pt', n)[2];
+      const genre = writingGenre(n), level = getAssessmentManifest(4, n)!.difficulty;
+      const set = genres.get(level) ?? new Set<string>();
+      set.add(genre);
+      genres.set(level, set);
+      const rubric = getManualRubric(4, n, essay.id)!;
+      if (rubric.kind !== 'traits') throw Error('Missing essay traits');
+      expect(rubric.traits.map(t => [t.min, t.max])).toEqual([[1, 4], [1, 4], [0, 2]]);
+      expect(essay.rubric).toContain(rubric.traits[1].label);
+      expect(essay.target).toBe({ Opinion: '7', Informational: '4', Narrative: '2' }[genre]);
+      const reviewer = { scorerName: 'Reviewer', scorerRole: 'parent' as const, scoredAt: '2026-12-27' };
+      expect(createManualScore(rubric, { ...reviewer, noScore: true }).record?.awardedPoints).toBe(0);
+      for (let o = 0; o <= 4; o++) for (let e = 0; e <= 4; e++) for (let c = 0; c <= 2; c++) {
+        const input = { ...reviewer, traits: { organizationPurpose: o, evidenceElaboration: e, conventions: c } };
+        expect(createManualScore(rubric, input).record?.awardedPoints).toBe(o && e ? o + e + c : undefined);
+      }
+    }
+    for (const level of ['easy', 'medium', 'hard']) expect(genres.get(level)?.size).toBe(3);
+  });
+
+  it('checks every option for uniqueness, matching rubric letters and incorrect alternatives', () => {
+    for (let n = 1; n <= 18; n++) for (const subject of ['math', 'ela'] as const) {
+      for (const q of getQuestions(4, subject, 'cat', n)) {
+        for (const options of [q.options, q.partAOptions, q.partBOptions]) if (options) {
+          expect(new Set(options.map(o => o.text.trim().toLowerCase())).size, String(q.id)).toBe(options.length);
+        }
+        if (q.type === 'multiple-choice') for (const o of q.options!) {
+          expect(scoreResponse(q, o.label).status, String(q.id)).toBe(o.label === q.correctAnswer ? 'correct' : 'incorrect');
+        }
+        if (q.type === 'two-part') for (const a of q.partAOptions!) for (const b of q.partBOptions!) {
+          const correct = q.correctAnswer[0] === a.label && q.correctAnswer[1] === b.label;
+          expect(scoreResponse(q, [a.label, b.label]).status, String(q.id)).toBe(correct ? 'correct' : 'incorrect');
+        }
+        if (q.type === 'multi-select') {
+          const key = q.correctAnswer as string[];
+          expect(scoreResponse(q, [...key].reverse()).status, String(q.id)).toBe('correct');
+          expect(scoreResponse(q, key.slice(1)).status, String(q.id)).toBe('incorrect');
+        }
+        if (q.options && /^1 point: Select [A-F]\b/.test(q.rubric)) {
+          expect(q.rubric.match(/\b[A-F]\b/g)?.sort(), String(q.id)).toEqual([q.correctAnswer].flat().sort());
+        }
+      }
+    }
+  });
+
+  it('checks the sixth term and the two clock readings independently', () => {
+    for (let n = 6; n <= 18; n++) {
+      const q = getQuestions(4, 'math', 'cat', n)[8];
+      const [a,b] = q.questionText.match(/\d+/g)!.map(Number);
+      expect(q.partBOptions!.find(o => o.label === q.correctAnswer[1])!.text).toBe(String(a + 5 * (b - a)));
+      if (n < 11) continue;
+      const time = getQuestions(4, 'math', 'pt', n)[2];
+      const [hour, minute, load, travel] = time.questionText.match(/\d+/g)!.map(Number);
+      const departure = hour * 60 + minute + load;
+      const answers = [departure, departure + travel].map(t => (Math.floor(t / 60) % 12 || 12) + ':' + String(t % 60).padStart(2, '0'));
+      expect(scoreResponse(time, answers).status).toBe('correct');
+      expect(scoreResponse(time, [answers[0], answers[1] + ' AM']).status).toBe('incorrect');
+    }
+  });
+
+  it('accepts equivalent quantities while respecting explicit format instructions', () => {
+    const decimal = getQuestions(4, 'math', 'cat', 2)[13];
+    expect(scoreResponse(decimal, '.37').status).toBe('correct');
+    expect(scoreResponse(decimal, '37/100').status).toBe('incorrect');
+    expect(scoreResponse(getQuestions(4, 'math', 'cat', 3)[10], '0.7').status).toBe('incorrect');
+    const math = getQuestions(4, 'math', 'cat', 1);
+    expect(scoreResponse(math[20], '11/4').status).toBe('correct');
+    expect(scoreResponse(math[27], '6/100').status).toBe('incorrect');
+    expect(scoreResponse(getQuestions(4, 'math', 'cat', 4)[30], ['8.5','1.5']).status).toBe('correct');
+    expect(scoreResponse(getQuestions(4, 'math', 'cat', 2)[12], ['1 7/8','15/8']).status).toBe('incorrect');
+  });
+});

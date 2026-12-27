@@ -1,3 +1,4 @@
+import { answerPositions } from './practice-options';
 import { rotateStarItem, starDifficulties, type StarItem } from './star-types';
 export function mathBank(level: number): StarItem[] {
   const items: StarItem[] = [], difficulty = starDifficulties[level];
@@ -8,7 +9,8 @@ export function mathBank(level: number): StarItem[] {
   };
   const num = (domain: number, skill: string, prompt: string, correct: number, wrong: number[], explanation: string, alignment: string) => add(domain, skill, prompt, [correct, ...wrong].map(String), explanation, alignment);
   const pick = <T,>(values: [T, T, T]) => values[level];
-  let a = pick([3462, 58324, 764386]), place = pick([100, 1000, 10000]), digit = Math.floor(a / place) % 10;
+  let a = pick([3462, 58324, 764386]);
+  const place = pick([100, 1000, 10000]), digit = Math.floor(a / place) % 10;
   num(0, 'Place value', `What is the value of the digit in the ${pick(['hundreds', 'thousands', 'ten-thousands'])} place in ${a.toLocaleString('en-US')}?`, digit * place, [digit, digit * place / 10, digit * place * 10], `The digit ${digit} represents ${digit} groups of ${place}, or ${digit * place}.`, '3.NBT / 4.NBT.1');
   a = pick([347, 28461, 769450]); const nearest = pick([10, 1000, 10000]), rounded = Math.round(a / nearest) * nearest;
   num(0, 'Rounding', `Round ${a.toLocaleString('en-US')} to the nearest ${nearest.toLocaleString('en-US')}.`, rounded, [rounded - nearest, rounded + nearest, a], `Use the next smaller place to round: ${a} rounds to ${rounded}.`, '3.NBT.1 / 4.NBT.3');
@@ -58,5 +60,6 @@ export function mathBank(level: number): StarItem[] {
   add(3, 'Fractional measurements', pick(['Three ribbons each measure 1/4 yard. What is their combined length?', 'Two ribbons measure 1/4 yard each and three measure 1/2 yard each. What is the combined length?', 'Three boards each measure 2/3 meter and two each measure 3/4 meter. What is their combined length?']), pick([['3/4 yard', '1/4 yard', '3 yards', '1/12 yard'], ['2 yards', '5 yards', '1 yard', '3 yards'], ['3 1/2 meters', '3 5/12 meters', '5 meters', '2 1/2 meters']]), pick(['3 × 1/4 = 3/4 yard.', '2 × 1/4 + 3 × 1/2 = 1/2 + 1 1/2 = 2 yards.', '3 × 2/3 + 2 × 3/4 = 2 + 1 1/2 = 3 1/2 meters.']), '4.MD.4 / 5.MD.2');
   num(3, 'Scaled graph', pick(['A picture graph uses one star for 2 books. Four stars represent how many books?', 'A picture graph uses one star for 5 books. One class has 7 stars and another has 4. How many more books does the first class have?', 'A graph has 6 full symbols and one half-symbol. Each full symbol means 8 books. How many books are represented?']), pick([8, 15, 52]), pick([[4, 6, 2], [3, 35, 55], [48, 56, 26]]), pick(['4 × 2 = 8 books.', '(7 − 4) × 5 = 15 more books.', '6 × 8 + 4 = 52 books.']), '3.MD.3 / 4.OA.3');
   add(3, 'Interpreting a data set', pick(['Weekly reading totals are 12, 18, and 15 pages. Which week has the most pages?', 'Reading totals for four days are 15, 20, 10, and 25 pages. How many more pages are needed to reach 100?', 'Five daily counts are 6, 8, 8, 10, and 13. What is their mean (sum divided by number of days)?']), pick([['Week 2.', 'Week 1.', 'Week 3.', 'All weeks are equal.'], ['30', '70', '25', '40'], ['9', '8', '10', '45']]), pick(['18 is the largest total, and it belongs to Week 2.', 'The sum is 70; 100 − 70 = 30 more pages.', 'The sum is 45; 45 ÷ 5 = 9. Mean is an extension skill and its definition is supplied.']), '3.MD.3 / 4.OA.3; mean is a beyond-grade-4 extension');
-  return items.map((item, i) => rotateStarItem(item, i + level));
+  const positions = answerPositions(items.length, 100 + level);
+  return items.map((item, i) => rotateStarItem(item, (4 - positions[i]) % 4));
 }

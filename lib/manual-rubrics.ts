@@ -1,3 +1,5 @@
+import { writingGenre } from "./grade4-writing";
+
 export type ScorerRole = "parent" | "teacher" | "other";
 
 export interface PointRubricDefinition {
@@ -45,75 +47,23 @@ const RUBRICS = new Map<string, ManualRubricDefinition>([
     "4:1:41103",
     {
       kind: "traits",
-      rubricVersion: "g4-ela-pt-full-write-v1",
+      rubricVersion: "g4-ela-pt-full-write-v2",
       maxPoints: 10,
       traits: [
-        { id: "organizationPurpose", label: "Organization/Purpose", min: 0, max: 4 },
-        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 0, max: 4 },
+        { id: "organizationPurpose", label: "Organization/Purpose", min: 1, max: 4 },
+        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 1, max: 4 },
         { id: "conventions", label: "Conventions", min: 0, max: 2 },
       ],
     },
   ],
   ["4:2:42104", { kind: "points", rubricVersion: "g4-t2-walk-route-2pt-v1", maxPoints: 2 }],
   ["4:2:43101", { kind: "points", rubricVersion: "g4-t2-outdoor-evidence-2pt-v1", maxPoints: 2 }],
-  [
-    "4:2:43103",
-    {
-      kind: "traits",
-      rubricVersion: "g4-t2-opinion-4-4-2-v1",
-      maxPoints: 10,
-      traits: [
-        { id: "organizationPurpose", label: "Organization/Purpose", min: 0, max: 4 },
-        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 0, max: 4 },
-        { id: "conventions", label: "Conventions", min: 0, max: 2 },
-      ],
-    },
-  ],
   ["4:3:44104", { kind: "points", rubricVersion: "g4-t3-theater-seating-2pt-v1", maxPoints: 2 }],
   ["4:3:45101", { kind: "points", rubricVersion: "g4-t3-student-news-evidence-2pt-v1", maxPoints: 2 }],
-  [
-    "4:3:45103",
-    {
-      kind: "traits",
-      rubricVersion: "g4-t3-opinion-4-4-2-v1",
-      maxPoints: 10,
-      traits: [
-        { id: "organizationPurpose", label: "Organization/Purpose", min: 0, max: 4 },
-        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 0, max: 4 },
-        { id: "conventions", label: "Conventions", min: 0, max: 2 },
-      ],
-    },
-  ],
   ["4:4:46104", { kind: "points", rubricVersion: "g4-t4-food-pantry-2pt-v1", maxPoints: 2 }],
   ["4:4:47101", { kind: "points", rubricVersion: "g4-t4-lunch-line-evidence-2pt-v1", maxPoints: 2 }],
-  [
-    "4:4:47103",
-    {
-      kind: "traits",
-      rubricVersion: "g4-t4-opinion-4-4-2-v1",
-      maxPoints: 10,
-      traits: [
-        { id: "organizationPurpose", label: "Organization/Purpose", min: 0, max: 4 },
-        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 0, max: 4 },
-        { id: "conventions", label: "Conventions", min: 0, max: 2 },
-      ],
-    },
-  ],
   ["4:5:48104", { kind: "points", rubricVersion: "g4-t5-water-delivery-2pt-v1", maxPoints: 2 }],
   ["4:5:49101", { kind: "points", rubricVersion: "g4-t5-streetlight-evidence-2pt-v1", maxPoints: 2 }],
-  [
-    "4:5:49103",
-    {
-      kind: "traits",
-      rubricVersion: "g4-t5-opinion-4-4-2-v1",
-      maxPoints: 10,
-      traits: [
-        { id: "organizationPurpose", label: "Organization/Purpose", min: 0, max: 4 },
-        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 0, max: 4 },
-        { id: "conventions", label: "Conventions", min: 0, max: 2 },
-      ],
-    },
-  ],
   ["4:6:50104", { kind: "points", rubricVersion: "g4-t6-garden-watering-2pt-v1", maxPoints: 2 }],
   ["4:6:51101", { kind: "points", rubricVersion: "g4-t6-reading-courtyard-evidence-2pt-v1", maxPoints: 2 }],
   ["4:7:52104", { kind: "points", rubricVersion: "g4-t7-book-cart-2pt-v1", maxPoints: 2 }],
@@ -128,15 +78,15 @@ const RUBRICS = new Map<string, ManualRubricDefinition>([
     [`4:${testNumber}:${50104 + (testNumber - 6) * 2000}`, { kind: "points", rubricVersion: `g4-t${testNumber}-math-evidence-v1`, maxPoints: 2 }],
     [`4:${testNumber}:${51101 + (testNumber - 6) * 2000}`, { kind: "points", rubricVersion: `g4-t${testNumber}-source-evidence-v1`, maxPoints: 2 }],
   ] as [string, ManualRubricDefinition][]),
-  ...Array.from({ length: 13 }, (_, i) => i + 6).map((testNumber) => [
+  ...Array.from({ length: 17 }, (_, i) => i + 2).map((testNumber) => [
     `4:${testNumber}:${49103 + (testNumber - 5) * 2000}`,
     {
       kind: "traits" as const,
-      rubricVersion: `g4-t${testNumber}-opinion-4-4-2-v1`,
+      rubricVersion: `g4-t${testNumber}-${writingGenre(testNumber)}-4-4-2-v2`,
       maxPoints: 10,
       traits: [
-        { id: "organizationPurpose", label: "Organization/Purpose", min: 0, max: 4 },
-        { id: "evidenceElaboration", label: "Evidence/Elaboration", min: 0, max: 4 },
+        { id: "organizationPurpose", label: "Organization/Purpose", min: 1, max: 4 },
+        { id: "evidenceElaboration", label: writingGenre(testNumber) === "Narrative" ? "Development/Elaboration" : "Evidence/Elaboration", min: 1, max: 4 },
         { id: "conventions", label: "Conventions", min: 0, max: 2 },
       ],
     },

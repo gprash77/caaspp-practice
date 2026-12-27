@@ -2,7 +2,7 @@ import { readingBank } from './star-reading-bank';
 import { mathBank } from './star-math-bank';
 import { starDifficulties, type StarForm, type StarSubject } from './star-types';
 export type { StarForm, StarItem, StarSubject } from './star-types';
-export const STAR_EDITION = '2026-11-alignment-2';
+export const STAR_EDITION = '2026-12-reading-3';
 export const starForms: StarForm[] = (['reading', 'math'] as const).flatMap(subject => starDifficulties.map((difficulty, level) => ({
   id: `${subject}-${level + 1}`, subject, title: `Test ${level + 1}`, difficulty,
   items: subject === 'reading' ? readingBank(level) : mathBank(level)
