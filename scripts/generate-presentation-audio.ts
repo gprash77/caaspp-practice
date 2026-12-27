@@ -375,6 +375,10 @@ audioTargets.push(...expandedSourceConfigs.flatMap(source => source.listening.ma
   output: `public/audio/presentations/grade-4/test-${source.testNumber}-${presentation.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.m4a`,
   rate: 170,
 }))));
+for (const testNum of [19,20]) {
+  const tracks = new Map(getQuestions(4,"ela","cat",testNum).flatMap(q=>q.audio?[[q.audio.src,q.audio.title] as const]:[]));
+  for (const [src,title] of tracks) audioTargets.push({grade:4,testNum,title,output:"public"+src});
+}
 const requestedTests = new Set(process.argv.slice(2));
 
 for (const target of audioTargets) {

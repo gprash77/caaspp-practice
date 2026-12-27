@@ -7,10 +7,10 @@ import { getElaPtFlow } from '../lib/assessment-flow';
 import { scoreResponse } from '../lib/scoring';
 import { evaluateAssessmentBank, type GoldenBankFixture } from '../lib/validation/assessment-bank';
 
-describe('Grade 4 complete 18-form release', () => {
-  it('matches corrected Test 1 counts and points across all 1,242 items', () => {
+describe('Grade 4 complete 20-form release', () => {
+  it('matches corrected Test 1 counts and points across all 1,380 items', () => {
     const ids = new Set<number>(), baseline = getAssessmentManifest(4, 1)!;
-    expect(listAvailableAssessments(4)).toHaveLength(18);
+    expect(listAvailableAssessments(4)).toHaveLength(20);
     for (const manifest of listAvailableAssessments(4)) for (const subject of ['math', 'ela'] as const) for (const type of ['cat', 'pt'] as const) {
       const questions = getQuestions(4, subject, type, manifest.testNumber), expected = baseline.sections[`${subject}-${type}`];
       expect(questions).toHaveLength(expected.itemCount);
@@ -21,7 +21,7 @@ describe('Grade 4 complete 18-form release', () => {
         else expect(scoreResponse(question, question.correctAnswer).status, String(question.id)).toBe('correct');
       }
     }
-    expect(ids.size).toBe(1242);
+    expect(ids.size).toBe(1380);
   });
   for (let test = 11; test <= 18; test++) {
     it(`passes locked-content, media, and two-part writing checks for Test ${test}`, () => {
@@ -53,5 +53,18 @@ describe('Grade 4 complete 18-form release', () => {
       expect(a * weights[0] + b * weights[1]).toBeGreaterThanOrEqual(am);
       expect(c * weights[0] + d * weights[1]).toBeGreaterThanOrEqual(pm);
     });
+  }
+});
+
+it("keeps Test 1 claim counts and checks the new two-part evidence tasks",()=>{
+  for(const subject of ["math","ela"] as const){
+    const counts=(items:ReturnType<typeof getQuestions>)=>[1,2,3,4].map(c=>items.filter(q=>q.claim===c).length);
+    const positions=(items:ReturnType<typeof getQuestions>)=>items.flatMap((q,i)=>q.type==="two-part"?[i+1]:[]);
+    const baseline=getQuestions(4,subject,"cat",1);
+    for(const {testNumber} of listAvailableAssessments(4)){
+      const items=getQuestions(4,subject,"cat",testNumber);
+      expect(counts(items),subject+testNumber).toEqual(counts(baseline));
+      if(testNumber>=19 && subject==="ela") expect(positions(items)).toEqual(positions(baseline));
+    }
   }
 });

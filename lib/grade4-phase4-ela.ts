@@ -3,7 +3,7 @@ import { answerPositions, optionRubric } from "./practice-options";
 import type { Question } from "./questions";
 import { grade4Phase4Sources } from "./grade4-phase4-sources";
 
-const BANK_VERSION = "2026-12-27.1";
+const BANK_VERSION = "2026-12-27.2";
 const LETTERS = "ABCDEFGH";
 type ElaItem = Omit<Question, "id" | "grade" | "subject" | "practiceTest" | "provenance" | "claim" | "dok"> & { dok?: number };
 

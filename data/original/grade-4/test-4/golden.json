@@ -1,5 +1,5 @@
 {
-  "bankVersion": "2026-12-27.1",
+  "bankVersion": "2026-12-27.2",
   "sections": {
     "math-cat": {
       "count": 31,
@@ -91,7 +91,7 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "e556adb52bbf858634036bff1b77f0482d45bf8f5857170b6d1c45cd3b5dfe6f",
+      "canonicalSha256": "c024d9bf95a569bdf1c75c46e82622d5917ecb76d304bfb8f977b1e21b07d3a5",
       "keys": [
         "Source 1 explains possible causes of lunch-line delays and ways to test changes, while Source 2 gives requirements any plan must meet, such as accessible routes and enough time to eat.",
         "0:0|1:0|1:1|2:2",

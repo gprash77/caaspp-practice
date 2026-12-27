@@ -1,6 +1,6 @@
 import type { Question } from "./questions";
 
-const BANK_VERSION = "2026-12-27.1";
+const BANK_VERSION = "2026-12-27.2";
 type Item = Omit<Question, "grade" | "subject" | "practiceTest" | "provenance">;
 
 function item(value: Item): Question {

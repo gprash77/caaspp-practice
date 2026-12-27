@@ -93,7 +93,7 @@ function grade4CompanionForm(
     testNumber,
     title: `Grade 4 Original Practice Test ${testNumber}`,
     origin: "original-companion",
-    bankVersion: "2026-12-27.1",
+    bankVersion: testNumber === 5 ? "2026-12-27.1" : "2026-12-27.2",
     responseSchemaVersion: "1",
     difficulty,
     available,
@@ -119,6 +119,8 @@ export const assessmentManifests: readonly AssessmentManifest[] = [
   grade4CompanionForm(9, "hard", true),
   grade4CompanionForm(10, "hard", true),
   ...Array.from({ length: 8 }, (_, index) => grade4CompanionForm(index + 11, index < 2 ? "easy" : index < 5 ? "medium" : "hard", true)),
+  grade4CompanionForm(19, "medium", true),
+  grade4CompanionForm(20, "hard", true),
 ];
 
 export function assessmentKey(grade: number, testNumber: number): string {

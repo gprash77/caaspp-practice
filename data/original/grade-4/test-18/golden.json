@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.1",
+  "bankVersion": "2026-12-27.2",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "f6c1a074f15b5d79cf59385fda964eae9781aabe66aaf1a1b0cd652bc34b5719",
+      "canonicalSha256": "e4caf44c3b1cc3f253b21da97c5535cffa9735c86ba239884abff41fe68deb6c",
       "keys": [
         "D|C",
         "A",
@@ -34,7 +34,7 @@
         "64|116",
         "A",
         "C|D",
-        "1/4|1/4|1/2|3/4|3/4|3/4|1",
+        "1:1|1:2|2:1|3:1|3:2|3:3|4:1",
         "3|12",
         "19/4|3/4|22/4"
       ]

@@ -1,0 +1,134 @@
+{
+  "bankVersion": "2026-12-27.2",
+  "sections": {
+    "math-cat": {
+      "count": 31,
+      "rawPoints": 32,
+      "canonicalSha256": "7284adebeb920b6e3ce7f435603715240de0ea32647d63e3699fea85e30666f8",
+      "keys": [
+        "800",
+        "C",
+        "3550",
+        "38755",
+        "260|104|364",
+        "96",
+        "A|D",
+        "B",
+        "29",
+        "0:1|1:2|2:0",
+        "B|D",
+        "7",
+        "4",
+        "C",
+        "0:0|0:1|0:2|0:3|0:4|0:5|0:6|0:7|0:8|0:9|1:0|1:1|1:2|1:3|1:4|1:5|1:6|1:7|1:8|1:9|2:0|2:1|2:2|2:3|2:4|2:5|2:6|2:7|2:8|2:9|3:0|3:1",
+        "2085",
+        "0:1|1:0|2:2",
+        "84",
+        "32",
+        "16|7",
+        "B",
+        "A",
+        "B|C",
+        "29",
+        "B|D",
+        "C",
+        "B",
+        "D",
+        "1:1|1:2|2:1|3:1|3:2|3:3",
+        "7",
+        "675|325"
+      ]
+    },
+    "math-pt": {
+      "count": 5,
+      "rawPoints": 6,
+      "canonicalSha256": "448129c4abeaa96387ace2e74742617c22a00c06cf60da529d47c3639549bc84",
+      "keys": [
+        "20",
+        "345",
+        "596|296",
+        "114 seats sold leaves 6 empty. Seven people need one more seat than is available.",
+        "28"
+      ]
+    },
+    "ela-cat": {
+      "count": 30,
+      "rawPoints": 30,
+      "canonicalSha256": "9173b8ecc878bfb090095a5367bf3f99f74ba4365f7530fe6005783918be659c",
+      "keys": [
+        "B",
+        "D",
+        "A|C",
+        "A",
+        "C|B",
+        "B|D",
+        "B",
+        "D",
+        "C",
+        "A",
+        "0:1|1:2|2:0",
+        "B",
+        "A|D",
+        "C",
+        "B",
+        "C",
+        "B",
+        "A|D",
+        "D",
+        "B",
+        "C",
+        "A|C",
+        "B",
+        "D",
+        "C|A",
+        "A|C",
+        "B",
+        "D",
+        "A|C",
+        "B"
+      ]
+    },
+    "ela-pt": {
+      "count": 3,
+      "rawPoints": 13,
+      "canonicalSha256": "be8c47080206bb14724de41d32c8648f6e129c217273f593466be1efd3efce9c",
+      "keys": [
+        "The guide explains that a single sticker leaves open gaps. The log describes reflected branches breaking into pieces after the dots went up.",
+        "0:2|1:0|2:1",
+        "Responses vary. Use the informational writing rubric."
+      ]
+    }
+  },
+  "stimulusSufficiency": [
+    {
+      "items": "Math CAT 1-31",
+      "status": "exact",
+      "evidence": "Every number, response rule, selection count, and model constraint is visible in the authored item."
+    },
+    {
+      "items": "Math PT 1-5",
+      "status": "exact",
+      "evidence": "The shared table and directions give dimensions or sales, price rules and constraints for all five tasks."
+    },
+    {
+      "items": "ELA CAT 1-15",
+      "status": "exact",
+      "evidence": "The complete original literary and informational sources contain every keyed detail and stated limitation."
+    },
+    {
+      "items": "ELA CAT 16-21, 28-30",
+      "status": "exact",
+      "evidence": "Every writing and research task includes the complete sentence, context, or source description needed to answer."
+    },
+    {
+      "items": "ELA CAT 22-27",
+      "status": "exact",
+      "evidence": "Each listening set has its own transcript with the events and reasons needed to support the answers."
+    },
+    {
+      "items": "ELA PT 1-3",
+      "status": "exact",
+      "evidence": "Each three-source set supplies the details for the evidence question, one source per matching row and a specific writing task."
+    }
+  ]
+}

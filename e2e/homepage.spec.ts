@@ -14,11 +14,11 @@ test.describe("Homepage", () => {
     await expect(gradeSelect).toHaveValue("4");
   });
 
-  test("has practice test selector with 18 options", async ({ page }) => {
+  test("has practice test selector with 20 options", async ({ page }) => {
     const testSelect = page.locator("#practiceTest");
     await expect(testSelect).toHaveValue("1");
     const options = testSelect.locator("option");
-    await expect(options).toHaveCount(18);
+    await expect(options).toHaveCount(20);
   });
 
   test("practice test dropdown shows correct labels", async ({ page }) => {

@@ -45,7 +45,10 @@ export default function Home() {
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [grade, setGrade] = useState("4");
   const [practiceTest, setPracticeTest] = useState("1");
-  const availableTests = listAvailableAssessments(Number(grade));
+  const [level, setLevel] = useState("all");
+  const availableTests = listAvailableAssessments(Number(grade)).filter(form =>
+    grade !== "4" || level === "all" || form.difficulty === level
+  );
 
   const handleStart = (subject: string, type: string) => {
     const sectionKey = `caaspp-latest:${grade}:${subject}:${type}:${practiceTest}`;
@@ -78,6 +81,7 @@ export default function Home() {
                 value={grade}
                 onChange={(e) => {
                   setGrade(e.target.value);
+                  setLevel("all");
                   const firstAvailable = listAvailableAssessments(Number(e.target.value))[0];
                   setPracticeTest(String(firstAvailable?.testNumber ?? 1));
                 }}
@@ -89,6 +93,20 @@ export default function Home() {
                 </option>
               </select>
             </div>
+            {grade === "4" && <div className="select-group" style={{ flex: "1 1 150px" }}>
+              <label htmlFor="difficulty">Difficulty</label>
+              <select id="difficulty" disabled={!ready} value={level} onChange={event => {
+                const next = event.target.value;
+                setLevel(next);
+                const first = listAvailableAssessments(4).find(form => next === "all" || form.difficulty === next);
+                setPracticeTest(String(first?.testNumber ?? 1));
+              }}>
+                <option value="all">All levels</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>}
             <div className="select-group" style={{ flex: "1 1 230px" }}>
               <label htmlFor="practiceTest">Practice Test</label>
               <select
@@ -119,7 +137,10 @@ export default function Home() {
                 ? "Released practice questions with adapted controls and audio."
                 : Number(practiceTest) <= 5
                   ? "Longer reading and listening than Test 1. Allow extra time."
-                  : "Shorter writing sources than Test 1. Allow time to plan and revise."}
+                  : Number(practiceTest) <= 18
+                    ? "Extra practice. Tests 6–18 repeat question patterns and some answers."
+                    : "New problems and passages. Shorter writing sources than Test 1."}
+              <br />Fixed practice sets. For variety, try 2 (easy), 4 or 19 (medium), then 5 or 20 (hard).
               {practiceTest === "1" && <> <a href="https://www.caaspp-elpac.org/resources/preparation/practice-and-training-tests/" style={{ textDecoration: "underline" }}>Try the official student interface</a></>}
             </p>
           )}

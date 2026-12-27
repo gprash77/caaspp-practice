@@ -69,7 +69,7 @@ import { getAssessmentManifest } from '../lib/assessment-manifest';
 describe('January form and scoring review', () => {
   it('matches writing tasks to rubrics and covers all three purposes at each level', () => {
     const genres = new Map<string, Set<string>>();
-    for (let n = 1; n <= 18; n++) {
+    for (let n = 1; n <= 20; n++) {
       const essay = getQuestions(4, 'ela', 'pt', n)[2];
       const genre = writingGenre(n), level = getAssessmentManifest(4, n)!.difficulty;
       const set = genres.get(level) ?? new Set<string>();
@@ -91,7 +91,7 @@ describe('January form and scoring review', () => {
   });
 
   it('checks every option for uniqueness, matching rubric letters and incorrect alternatives', () => {
-    for (let n = 1; n <= 18; n++) for (const subject of ['math', 'ela'] as const) {
+    for (let n = 1; n <= 20; n++) for (const subject of ['math', 'ela'] as const) {
       for (const q of getQuestions(4, subject, 'cat', n)) {
         for (const options of [q.options, q.partAOptions, q.partBOptions]) if (options) {
           expect(new Set(options.map(o => o.text.trim().toLowerCase())).size, String(q.id)).toBe(options.length);
@@ -141,4 +141,20 @@ describe('January form and scoring review', () => {
     expect(scoreResponse(getQuestions(4, 'math', 'cat', 4)[30], ['8.5','1.5']).status).toBe('correct');
     expect(scoreResponse(getQuestions(4, 'math', 'cat', 2)[12], ['1 7/8','15/8']).status).toBe('incorrect');
   });
+});
+
+import { readFileSync } from "node:fs";
+it("counts the rendered hundred squares and checks ray directions independently of the labels",()=>{
+  const svg=(n:number,name:string)=>readFileSync("public/images/grade-4/test-"+n+"/math/"+name+".svg","utf8");
+  const grids=svg(2,"decimal-grids").split("data-count=").slice(1);
+  expect(grids.map(s=>s.match(/fill="#72b6ef"/g)?.length)).toEqual([45,50,32,29,70,70]);
+  for(const g of grids)expect(g.match(/<rect /g)).toHaveLength(100);
+  const angle=(x:number,y:number,u:number,v:number)=>Math.round(Math.atan2(y-v,u-x)*180/Math.PI);
+  const coords=(path:string)=>path.match(/[\d.]+/g)!.map(Number);
+  const [ax,ay,x,y,bx,by]=coords(svg(2,"angle-addition").match(/<path d="([^"]+)"/)![1]);
+  expect([angle(x,y,ax,ay),angle(x,y,bx,by)]).toEqual([145,77]);
+  for(const [svgText,expected] of [[svg(2,"angle-type"),112],[svg(3,"angle-125"),125]] as const){
+    const [x,y,u,v]=coords(svgText.match(/M[\d.]+ [\d.]+\s*L[\d.]+ [\d.]+/g)!.at(-1)!);
+    expect(angle(x,y,u,v)).toBe(expected);
+  }
 });

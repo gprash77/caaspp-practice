@@ -1,5 +1,9 @@
 # CODEX HANDOFF
 
+## December 27, 2026 — Second answer review and Tests 19 and 20
+
+This update supersedes the 18-form inventory below. See [review coverage and limitations](docs/grade4-readiness.md). Grade 4 now has 20 forms with a difficulty filter. Forms 2–4 and 6–20 use bank 2026-12-27.2. Test 5 stays on 2026-12-27.1. Test 1 stays locked. Use tests/independent-answers.test.ts for separate expected solutions and lib/grade4-fresh.ts for the two new forms. Tests 6–18 share many patterns. Keep the unrelated tmp/ directory untracked.
+
 ## December 27, 2026 — January Grade 4 update
 
 This entry supersedes the writing, STAR repetition and scoring notes below. See [readiness](docs/grade4-readiness.md) and [STAR review](docs/star-alignment-review.md). Grade 4 opens by default. Test 1 retains its official locked data and adapted controls. Its essay rubric now requires 1–4, 1–4, 0–2 or NS. Tests 2–18 use bank 2026-12-27.1 and all three writing purposes at each level. STAR storage v3 has 72 distinct fixed-form passages and shares the 204-item pool with adaptive routes. Earlier records stay separate. Some CAASPP templates recur. No psychometric equivalence has been established. Classroom science and social studies scope still needs teacher confirmation. Leave unrelated tmp/ untracked.

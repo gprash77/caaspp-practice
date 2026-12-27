@@ -2,6 +2,16 @@
   <title id="title">Adjacent angles totaling 145 degrees</title>
   <desc id="desc">Rays OA, OB, and OC form adjacent angles. Angle AOB is 68 degrees and angle AOC is 145 degrees. Angle BOC is unknown.</desc>
   <rect width="700" height="320" fill="white"/>
-  <g stroke="#17243a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M330 245 L610 245"/><path d="M330 245 L215 90"/><path d="M330 245 L95 190"/></g>
-  <g font-family="Arial,sans-serif" font-size="25" fill="#17243a"><text x="320" y="280">O</text><text x="618" y="253">C</text><text x="195" y="80">B</text><text x="65" y="190">A</text><text x="342" y="175">68°</text><text x="205" y="215">145° total</text></g>
+  <g stroke="#17243a" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M100.64 84.4 L330 245 L376.11 45.25"/>
+    <path d="M330 245 L610 245"/>
+    <path d="M262.83 197.97 A82 82 0 0 1 348.45 165.1" stroke="#1976d2" stroke-width="3"/>
+    <path d="M351.15 153.41 A94 94 0 0 1 424 245" stroke="#1976d2" stroke-width="3"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="25" text-anchor="middle" fill="#17243a">
+    <text x="330" y="276">O</text><text x="635" y="254">C</text>
+    <text x="385" y="27">B</text><text x="79" y="80">A</text>
+    <text x="284" y="142">68°</text><text x="431" y="177">?</text>
+    <text x="350" y="308">∠AOC = 145°</text>
+  </g>
 </svg>

@@ -350,7 +350,8 @@ function ShadeGrid({
   return (
     <div
       className="shade-grid"
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(48px, 1fr))` }}
+      data-hundred={cols === 10 && rows === 10}
+      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
     >
       {Array.from({ length: rows * cols }).map((_, index) => {
         const row = Math.floor(index / cols);

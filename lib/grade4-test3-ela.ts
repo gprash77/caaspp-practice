@@ -1,7 +1,7 @@
 import { fullWrite } from "./grade4-writing";
 import type { Question } from "./questions";
 
-const BANK_VERSION = "2026-12-27.1";
+const BANK_VERSION = "2026-12-27.2";
 type Item = Omit<Question, "grade" | "subject" | "practiceTest" | "provenance">;
 
 const waterTable = {rowHeader:"Component",columns:["Main purpose"],rows:[{label:"Pump",values:["Moves treated water up into the tank"]},{label:"Elevated tank",values:["Stores water and helps create pressure"]},{label:"Distribution pipes",values:["Carry water toward buildings"]},{label:"Valves and sensors",values:["Control flow and report changing conditions"]}]};

@@ -904,7 +904,7 @@ body {
 .stimulus-table-table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 480px;
+  min-width: 0;
   background: white;
 }
 
@@ -1087,6 +1087,12 @@ body {
   min-height: 74px;
   border: 1px solid #8fa1b6;
   background: white;
+}
+
+.shade-grid[data-hundred="true"] .shade-grid-cell {
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
 }
 
 .shade-grid-cell.filled {

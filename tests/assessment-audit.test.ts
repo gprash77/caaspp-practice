@@ -20,7 +20,7 @@ describe('Parent-facing source evidence', () => {
       });
     }
     expect(grade4AuditForms.filter(form => form.origin === 'official-public-practice')).toHaveLength(1);
-    expect(grade4AuditForms.filter(form => form.origin === 'original-companion')).toHaveLength(17);
+    expect(grade4AuditForms.filter(form => form.origin === 'original-companion')).toHaveLength(19);
   });
   it('matches each STAR form to the actual published category labels in the source review', () => {
     for (const form of starForms) {

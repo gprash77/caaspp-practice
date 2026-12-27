@@ -113,3 +113,22 @@ test.describe("Submit test and view version-safe results", () => {
     await expect(page.getByText(/were not rescored/)).toBeVisible();
   });
 });
+
+test("a correctly drawn Grade 4 line plot survives reload and earns credit", async ({page}) => {
+  await page.goto("/test?grade=4&subject=math&type=cat&test=6&attempt=plot-six");
+  const dots = page.locator(".tds-progress-dots .tds-dot");
+  await dots.nth(28).click({force:true});
+  for (const [column, count] of [[1,2],[2,1],[3,3],[4,1]]) {
+    await page.locator(".line-plot-row").nth(4-count).locator(".line-plot-cell").nth(column).click();
+  }
+  await expect(page.locator(".line-plot-cell.filled")).toHaveCount(7);
+  await page.reload();
+  await expect(page.locator(".line-plot-cell.filled")).toHaveCount(7);
+  await dots.last().click({force:true});
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByRole("button", {name:"SUBMIT TEST"}).click();
+  const review = page.locator(".question-review").nth(28);
+  await review.locator(".question-review-header").click();
+  await expect(review).toContainText("1/4 × 2, 1/2 × 1, 3/4 × 3, 1 × 1");
+  await expect(review.locator(".question-review-body")).toContainText("✓");
+});

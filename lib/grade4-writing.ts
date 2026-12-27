@@ -18,6 +18,8 @@ const assignments: Record<number, [Genre, string]> = {
   15: ["Opinion", "Should the center offer repair workshops? Write to the director explaining how the results of the trial support your position."],
   16: ["Informational", "Write a museum newsletter article explaining how audio guides affect different visitors. Compare two findings and explain the limits of the trial."],
   17: ["Narrative", "A student arrives at the observation platform hoping to see something special. Tell a story in which a park rule changes the student’s plans and leads to an unexpected discovery."],
+  19: ["Informational", "Write a nature center article for young visitors. Explain why birds fly into glass, how window markings may help, and what the counts can and cannot tell us."],
+  20: ["Narrative", "Write a story for the island newspaper from Kit’s point of view. Tell what happens as she waits for the ferry and helps solve the parcel mix-up before the parade."],
   18: ["Opinion", "Should the school expand its theater program? Write to the school board. Explain how the evidence supports your position and respond to a concern someone might raise."],
 };
 

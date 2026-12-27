@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.1",
+  "bankVersion": "2026-12-27.2",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "b5e8330ee6c7b24906521b8bcfd99d9fd1a04dd11225d14af63b623b115fa044",
+      "canonicalSha256": "b2ee0ae7c99437bc0ca24dfaf3d89f846ad05bfb844e285bbac13d9ebd30b543",
       "keys": [
         "D|C",
         "C",
@@ -34,7 +34,7 @@
         "78|102",
         "D",
         "B|C",
-        "1/4|1/4|1/2|3/4|3/4|3/4|1",
+        "1:1|1:2|2:1|3:1|3:2|3:3|4:1",
         "3|5",
         "5/4|3/4|8/4"
       ]
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "c2cd97e85d415f667580990254cc4fb6232efa0824adc92f111fb491156c3297",
+      "canonicalSha256": "ad769b2a823e400a242265053f0bb2af648e4807e10856443557f8943c81356f",
       "keys": [
         "36",
         "80|8",

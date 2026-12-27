@@ -31,6 +31,7 @@ import { grade4Test4MathCat, grade4Test4MathPt } from "./grade4-test4-math";
 import { grade4Test4ElaCat, grade4Test4ElaPt } from "./grade4-test4-ela";
 import { grade4Test5MathCat, grade4Test5MathPt } from "./grade4-test5-math";
 import { grade4Test5ElaCat, grade4Test5ElaPt } from "./grade4-test5-ela";
+import { freshSection } from "./grade4-fresh";
 import { grade4Phase4MathBanks } from "./grade4-phase4-math";
 import { grade4Phase4ElaBanks } from "./grade4-phase4-ela";
 import { getAssessmentManifest } from "./assessment-manifest";
@@ -2370,6 +2371,7 @@ export function getQuestions(
   if (grade === 4 && practiceTest === 5 && subject === "ela") {
     questions = testType === "cat" ? grade4Test5ElaCat : grade4Test5ElaPt;
   }
+  if (grade === 4 && (practiceTest === 19 || practiceTest === 20)) questions = freshSection(practiceTest, subject, testType);
   if (grade === 4 && practiceTest >= 6 && practiceTest <= 18 && subject === "math") {
     const bank = grade4Phase4MathBanks.get(practiceTest);
     questions = testType === "cat" ? bank?.cat ?? [] : bank?.pt ?? [];

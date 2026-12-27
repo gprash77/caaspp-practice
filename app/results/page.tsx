@@ -43,7 +43,12 @@ function scoreFromManual(question: Question, manualScore?: ManualScoreRecord): S
   };
 }
 
-function formatAnswer(answer: string | string[]): string {
+function formatAnswer(answer: string | string[], question: Question): string {
+  if (question.type === "line-plot" && question.linePlotLabels && Array.isArray(answer) && answer.length) {
+    return question.linePlotLabels.map((label, i) =>
+      label + " × " + answer.filter(cell => cell.startsWith(i + ":")).length
+    ).join(", ");
+  }
   if (Array.isArray(answer)) {
     return answer.join(", ") || "(no answer)";
   }
@@ -123,16 +128,16 @@ function getAutoScoredFallbackExplanation(question: Question): string | null {
   }
 
   if (question.type === "line-plot" && Array.isArray(question.correctAnswer)) {
-    return `One valid line plot is ${question.correctAnswer.join(", ")}.`;
+    return `One valid line plot is ${formatAnswer(question.correctAnswer, question)}.`;
   }
 
   return null;
 }
 
 function getPerformanceLevel(pct: number): { label: string; color: string; className: string } {
-  if (pct >= 80) return { label: "Above Standard", color: "#2e7d32", className: "good" };
-  if (pct >= 50) return { label: "Near Standard", color: "#f57c00", className: "needs-work" };
-  return { label: "Below Standard", color: "#c62828", className: "struggling" };
+  if (pct >= 80) return { label: "Strong practice result", color: "#2e7d32", className: "good" };
+  if (pct >= 50) return { label: "Keep practicing", color: "#f57c00", className: "needs-work" };
+  return { label: "Review these skills", color: "#c62828", className: "struggling" };
 }
 
 function ManualRubricForm({
@@ -593,7 +598,7 @@ function ResultsContent() {
                       color: manual ? "#333" : r.isCorrect ? "#2e7d32" : "#c62828",
                       fontWeight: 600,
                     }}>
-                      {formatAnswer(r.userAnswer)}
+                      {formatAnswer(r.userAnswer, r.question)}
                     </span>
                     {!manual && (
                       <span style={{ marginLeft: 8 }}>
