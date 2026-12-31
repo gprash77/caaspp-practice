@@ -1,3 +1,4 @@
+import blindAnswers from './fixtures/star-set2-blind.json';
 import { describe, expect, it } from 'vitest';
 import { answerStarSession, createStarSession, isStarSession, pauseStarSession, remainingStarSeconds, resumeStarSession, starForms, starSessionItems, summarizeStar } from '../lib/star-practice';
 import { parseNumericExpression } from '../lib/scoring';
@@ -178,4 +179,48 @@ it('keeps Set 1 and Set 2 disjoint even when adaptive levels change',()=>{
       expect(summarizeStar(session).correct).toBe(17);
     }
   }
+});
+
+// These are answers chosen by reviewers from shuffled, unkeyed packets.
+// Keep them independent from the authoring code and the live answer keys.
+
+describe('STAR Set 2 blind review',()=>{
+  it('matches the separately recorded answer text on all 204 questions',()=>{
+    const forms = starForms.filter(f=>f.set===2);
+    expect(forms.map(f=>f.id)).toEqual(Object.keys(blindAnswers));
+    for(const form of forms){
+      const answers = blindAnswers[form.id as keyof typeof blindAnswers];
+      expect(answers).toHaveLength(34);
+      form.items.forEach((item,i)=>{
+        expect(item.options[item.answer],item.id).toBe(answers[i]);
+        expect(item.tip?.trim(),item.id).toBeTruthy();
+        if(form.subject==='math') expect(item.explanation,item.id).toContain(answers[i].replace(/^[A-Z]/,c=>c.toLowerCase()));
+      });
+    }
+  });
+  it('computes the new Hard data answers from the displayed tables and totals',()=>{
+    const items=starSessionItems(createStarSession('math-6','learn'));
+    const [week,friday]=items.slice(29,31);
+    const total=week.table!.rows.filter(row=>['Red','Gold'].includes(row[0]))
+      .flatMap(row=>row.slice(1)).reduce((sum,n)=>sum+Number(n),0);
+    expect(week.options[week.answer]).toBe(String(total));
+    const [red,blue,all]=friday.table!.rows.map(row=>Number(row[1]));
+    expect(friday.options[friday.answer]).toBe(String(blue-(all-red-blue)));
+    const sales=[40,37,40+37+29,105];
+    expect(items[33].options[items[33].answer]).toBe(String(Math.max(...sales)-Math.min(...sales)));
+    expect(items[26].prompt).toContain('opposite corners cut off');
+    expect(items[26].options[items[26].answer]).toBe('Hexagon');
+  });
+  it('keeps earlier Hard and Adaptive 2 attempts on their original tasks',()=>{
+    for(const id of ['math-6','math-adaptive-2']){
+      const current=createStarSession(id,'check');
+      for(let i=0;i<34;i++) current.answers.push(starSessionItems(current)[i].answer);
+      const old={...current,set2Revision:undefined};
+      expect(isStarSession(old)).toBe(true);
+      expect(starSessionItems(old)[29].table!.headers).toHaveLength(2);
+      expect(starSessionItems(current)[29].table!.headers).toHaveLength(3);
+      expect(summarizeStar(old).correct).toBe(34);
+      expect(summarizeStar(current).correct).toBe(34);
+    }
+  });
 });

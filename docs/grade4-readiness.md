@@ -65,9 +65,9 @@ The companion forms share some templates and skills. The labels are intended pra
 
 - `npm run eval:grade4`: all 20 forms pass; 1,380 runtime items checked against locked fixtures, corrected Test 1 section counts/points, scoring keys, required assets, and manual-rubric registrations.
 - Test 1’s documented adaptations include typed/selected response controls and visible editing targets. Its listening warning remains: local narration follows exact official transcripts rather than copying the original session-scoped audio file.
-- All 1,906 automated tests pass, including data, integrity, scoring, constraint, and content regressions.
+- All 1,909 automated tests pass, including data, integrity, scoring, constraint, and content regressions.
 - Production build and TypeScript checks pass.
-- The complete 128-check Chromium browser suite passes: existing CAASPP flows, new forms and question screens, custom response controls, listening-media metadata loading, forward-only writing flow, persistence, navigation, version isolation, School Studies regression, all twelve complete STAR fixed attempts, all four adaptive routes, timer expiry and legacy-record isolation.
+- The complete 129-check Chromium browser suite passes: existing CAASPP flows, new forms and question screens, custom response controls, listening-media metadata loading, forward-only writing flow, persistence, navigation, version isolation, School Studies regression, all twelve complete STAR fixed attempts, all four adaptive routes, timer expiry and legacy-record isolation.
 - Desktop and mobile STAR screenshots visually reviewed; no horizontal overflow in the mobile check. Screenshots and local QA files remain outside the commit.
 
 For future forms: author and independently review answers and distractors; include complete stimuli and matching audio; register manual rubrics and segmented writing flow; compare counts, points, and fairness with corrected Test 1; lock only the reviewed content; run the combined eval, automated checks, build, and browser interactions before commit/push. Actual school assessments and psychometric equivalence are outside the claims of this practice site.

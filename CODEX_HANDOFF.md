@@ -2,6 +2,8 @@
 
 ## STAR Set 2
 
+See the [blind review](docs/star-set2-blind-review.md) covering 204 items. Preserve the blind answer fixture independently of the app. New sessions record set2Revision 2. Prior Hard Math and Adaptive Math 2 attempts retain the earlier four challenge tasks.
+
 The [STAR inventory](docs/star-alignment-review.md) now covers 408 questions. Set 2 adds Easy Test 4, Medium Test 5, Hard Test 6 and Adaptive practice 2 in both Reading and Math. Each adaptive session draws only from its own set. Existing v3 sessions and original form IDs are preserved. The new item files are lib/star-reading-set2.ts and lib/star-math-set2.ts.
 
 ## December 27, 2026 — Second answer review and Tests 19 and 20

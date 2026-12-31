@@ -34,7 +34,7 @@ export default function StarPractice() {
   }, [sessions, ready]);
   const form = starChoices.find(form => form.id === formId)!;
   const active = sessions[formId];
-  const items = starSessionItems(active ?? { formId, answers: [] });
+  const items = starSessionItems(active ?? createStarSession(formId, "check"));
   const finished = !!active && active.answers.length === items.length;
   const index = Math.max(0, Math.min(items.length - 1, (active?.answers.length ?? 0) - (feedback ? 1 : 0)));
   const question = items[index];

@@ -192,3 +192,26 @@ test('Set 2 gives immediate feedback and keeps the original Easy attempt separat
   await expect(page.getByText('Question 2 of 34',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
 });
+
+test('revised Hard table fits a phone and feedback explains both days', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  const session = createStarSession('math-6','learn');
+  const items = starSessionItems(session);
+  session.answers=items.slice(0,29).map(item=>item.answer);
+  await page.addInitScript(value=>localStorage.setItem('star-practice:grade4:v3',JSON.stringify({'math-6':value})),session);
+  await page.goto('/star');
+  await page.getByRole('button',{name:'STAR Math practice'}).click();
+  await page.locator('#star-form').selectOption('math-6');
+  await page.getByRole('button',{name:/Resume · 29/}).click();
+  await expect(page.getByRole('table')).toContainText('Tuesday');
+  await page.getByRole('radio',{name:/106/}).check();
+  await page.getByRole('button',{name:'Next →',exact:true}).click();
+  await expect(page.getByRole('status')).toContainText('59 + 47 = 106');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+  await page.screenshot({path:'/tmp/independent204/feedback.png',fullPage:true});
+  await page.getByRole('button',{name:'Next question →'}).click();
+  await expect(page.getByRole('table')).toContainText('Friday');
+  await page.getByRole('radio',{name:/37/}).check();
+  await page.getByRole('button',{name:'Next →',exact:true}).click();
+  await expect(page.getByRole('status')).toContainText('190 − 143 = 47');
+});

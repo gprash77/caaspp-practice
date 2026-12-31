@@ -2,6 +2,8 @@
 
 Edition: `grade4-two-sets`. This is a source-informed practice companion, not a validated equivalent assessment or an official Renaissance product.
 
+See the [Set 2 blind review](star-set2-blind-review.md) for answer agreement, difficulty estimates and revisions.
+
 ## Evidence and scope
 
 Reviewed the public [Renaissance Reading categories and sample screenshots](https://www.renaissance.com/products/assessment/star-assessments/star-reading/) and [Math categories and samples](https://www.renaissance.com/products/assessment/star-assessments/star-math/). Visually inspected the [grade 4 multiplication sample](https://www.renaissance.com/wp-content/uploads/2023/01/numbers-and-operations-screenshot-1.webp), a [short author’s-craft sample](https://www.renaissance.com/wp-content/uploads/2023/01/understanding-authors-craft-screenshot-1.webp), and an [argument sample](https://www.renaissance.com/wp-content/uploads/2023/01/analyzing-argument-and-evaluating-text-screenshot-2.webp). Reading sample screenshot grade labels vary; the argument image itself says Grade 7 despite a Grade Four alt label on the webpage. No claim that all inspected samples are grade 4.

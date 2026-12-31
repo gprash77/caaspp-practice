@@ -23,27 +23,32 @@ const routes = sets.flatMap((_, index) => subjects.map(subject => ({
   title: `Adaptive practice ${index + 1}`, difficulty: 'adaptive' as const
 })));
 export const starChoices = [...starForms, ...routes];
+// Retain the original Hard tasks for sessions saved before the Set 2 review.
+// New attempts use the revised items, including the Hard slots in Adaptive 2.
+const earlierHardMath = secondMathBank(2, true);
 export type StarSession = {
+  set2Revision?: 2;
   formId: string; mode: 'learn' | 'check'; answers: number[]; draft: number | null;
   secondsPerItem: 0 | 120 | 180 | 240; remainingSeconds: number; deadline: number | null;
   timedOut: number[];
 };
 export function createStarSession(formId: string, mode: StarSession['mode'], secondsPerItem: StarSession['secondsPerItem'] = 0, now = Date.now()): StarSession {
-  return { formId, mode, answers: [], draft: null, secondsPerItem, remainingSeconds: secondsPerItem,
+  return { formId, mode, set2Revision: 2, answers: [], draft: null, secondsPerItem, remainingSeconds: secondsPerItem,
     deadline: secondsPerItem ? now + secondsPerItem * 1000 : null, timedOut: [] };
 }
 // A transparent practice staircase, NOT Renaissance's calibrated item-selection model.
 // Each slot keeps its skill area; only its level changes. No stimulus repeats within a route.
-export function starSessionItems(session: Pick<StarSession, 'formId' | 'answers'>) {
+export function starSessionItems(session: Pick<StarSession, 'formId' | 'answers' | 'set2Revision'>) {
   const fixed = starForms.find(form => form.id === session.formId);
-  if (fixed) return fixed.items;
+  const questions = (form: StarForm) => form.id === 'math-6' && !session.set2Revision ? earlierHardMath : form.items;
+  if (fixed) return questions(fixed);
   const route = routes.find(choice => choice.id === session.formId);
   if (!route) throw new Error('Unknown STAR practice route');
   const forms = starForms.filter(form => form.subject === route.subject && form.set === route.set);
   if (forms.length !== 3) throw new Error('Unknown STAR practice subject');
   let level = 1;
   return Array.from({ length: 34 }, (_, index) => {
-    const item = forms[level].items[index];
+    const item = questions(forms[level])[index];
     if (index < session.answers.length) level = Math.max(0, Math.min(2, level + (session.answers[index] === item.answer ? 1 : -1)));
     return item;
   });
@@ -68,6 +73,7 @@ export function answerStarSession(session: StarSession, expired = false, now = D
 export function isStarSession(value: unknown): value is StarSession {
   if (!value || typeof value !== 'object') return false;
   const c = value as StarSession;
+  if (c.set2Revision !== undefined && c.set2Revision !== 2) return false;
   if (!starChoices.some(form => form.id === c.formId) || !['learn', 'check'].includes(c.mode) || !Array.isArray(c.answers) || c.answers.length > 34) return false;
   return c.answers.every(answer => Number.isInteger(answer) && answer >= -1 && answer < 4)
     && (c.draft === null || Number.isInteger(c.draft) && c.draft >= 0 && c.draft < 4)
