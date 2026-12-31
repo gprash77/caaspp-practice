@@ -1,6 +1,6 @@
 # STAR companion alignment review — December 27, 2026
 
-Edition: `2026-12-reading-3`. This is a source-informed practice companion, not a validated equivalent assessment or an official Renaissance product.
+Edition: `grade4-two-sets`. This is a source-informed practice companion, not a validated equivalent assessment or an official Renaissance product.
 
 ## Evidence and scope
 
@@ -10,7 +10,7 @@ Public materials support the category names, standalone text/item format, short 
 
 ## Content crosswalk
 
-Each fixed form has 34 original questions with four choices, one keyed answer and an explanation. The adaptive routes draw from the same 204-item bank.
+Each fixed form has 34 original questions with four choices, one keyed answer and an explanation. The 408 questions are split evenly between two sets. In each subject, Adaptive practice 1 uses Tests 1–3 and Adaptive practice 2 uses Tests 4–6. The two sets have separate questions. Within a set, doing fixed and adaptive practice can repeat material.
 
 | Published category | Items per fixed form | Practice coverage |
 | --- | ---: | --- |
@@ -26,7 +26,14 @@ Each fixed form has 34 original questions with four choices, one keyed answer an
 
 Reading totals 34 across five categories; Math totals 34 across four categories. These counts are our coverage design, NOT an official test blueprint. The broad Math category includes probability in its name; probability is not included in this grade-focused bank. Scaled-graph questions give the entire key and symbol counts in words. Tables and the rectangle are rendered visually and accessibly, and retained in results.
 
-Each fixed Reading form has ten sentence completions and 24 standalone texts. Across the three levels all 72 passages are distinct. Medium keeps its original texts. Easy and Hard have new selections with their own questions, distractors and explanations. Adaptive sessions draw from the same bank, so a child who takes multiple routes may see familiar material. Browser storage uses v3 to keep earlier answers separate.
+Each fixed Reading form has ten sentence completions and 24 standalone texts. All 144 passages are distinct. New forms use separate IDs. The original questions, choice order, adaptive pool and v3 browser storage key are preserved.
+
+| Practice | Set 1 | Set 2 |
+| --- | --- | --- |
+| Easy | Test 1 | Test 4 |
+| Medium | Test 2 | Test 5 |
+| Hard | Test 3 | Test 6 |
+| Adaptive | Adaptive practice 1 | Adaptive practice 2 |
 
 ## Level review
 
@@ -48,9 +55,9 @@ Reading difficulty varies mainly through vocabulary and the reasoning demanded b
 
 Reviewed all original Reading stems, supplied texts, keyed choices and rationales: each answer follows from supplied text or sentence context; future predictions are phrased as likely, and evidence questions avoid outside knowledge. Math problems supply necessary quantities, units, tables, graph keys, and diagram labels. Rectangle diagrams say not to scale. Extension vocabulary and skills are labeled as approximate in setup/results. Numeric answer uniqueness is checked, alongside independent worked-key checks across operations and data/measurement items. An initial all-zero place-value distractor set in Hard was caught by integrity tests and corrected before release.
 
-Corrected CAASPP Test 1 remains the golden baseline for the separate CAASPP bank: rerun the required all-18-form evaluation for regressions. Its 69-item/section scaffold does not apply to a 34-item STAR companion. No CAASPP content is changed by this revision.
+Corrected CAASPP Test 1 remains the golden baseline for the separate CAASPP bank: rerun the required all-20-form evaluation for regressions. Its 69-item/section scaffold does not apply to a 34-item STAR companion. No CAASPP content is changed by this revision.
 
-Release checks: STAR integrity/scoring/adaptation/timer tests; all project unit tests and production build; browser completion of all six fixed forms and both adaptive routes; pause/resume/reload, feedback, timer expiry (selected and blank), tables/diagram, mobile layout, malformed/legacy storage handling, and visible screenshot review. Executed results: all 18 CAASPP forms pass their evaluation (1,242 items); 1,830 unit tests pass; production build and TypeScript pass; the full 110-test Chromium suite passes, plus the added mobile math test (and a repeat of final-question timeout). Desktop/mobile screenshots were visually inspected, including the diagram and table. Local screenshots and QA logs are not committed.
+The release checks cover all twelve fixed forms, all four adaptive routes, pause and resume, feedback, timer expiry, tables, diagrams, mobile layout and saved session isolation. Separate expected answers in tests/independent-answers.test.ts check the 408 items. These checks do not establish official score equivalence.
 
 ## Remaining limits
 

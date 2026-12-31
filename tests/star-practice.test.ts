@@ -3,11 +3,11 @@ import { answerStarSession, createStarSession, isStarSession, pauseStarSession, 
 import { parseNumericExpression } from '../lib/scoring';
 
 describe('Full-length STAR companion practice', () => {
-  it('provides six complete forms with unique items and valid answer keys', () => {
-    expect(starForms).toHaveLength(6);
+  it('provides twelve complete forms with unique items and valid answer keys', () => {
+    expect(starForms).toHaveLength(12);
     const ids = new Set<string>();
     for (const subject of ['math', 'reading']) {
-      expect(starForms.filter(form => form.subject === subject).map(form => form.difficulty)).toEqual(['easy', 'medium', 'hard']);
+      expect(starForms.filter(form => form.subject === subject).map(form => form.difficulty)).toEqual(['easy', 'medium', 'hard', 'easy', 'medium', 'hard']);
     }
     for (const form of starForms) {
       expect(form.items).toHaveLength(34);
@@ -21,7 +21,7 @@ describe('Full-length STAR companion practice', () => {
         if (item.passage) expect(item.passage.split(/\s+/).length).toBeGreaterThan(35);
       }
     }
-    expect(ids.size).toBe(204);
+    expect(ids.size).toBe(408);
   });
 
   it('computes raw and skill-group results without score inflation from missing answers', () => {
@@ -149,14 +149,33 @@ describe('STAR source alignment and adaptive routes', () => {
   });
 });
 
-it('uses 72 distinct passages and checks all four choices on each of the 204 items', () => {
+it('uses 144 distinct passages and checks all four choices on each of the 408 items', () => {
   const texts = starForms.flatMap(f => f.items.flatMap(i => i.passage ? [i.passage] : []));
-  expect(new Set(texts).size).toBe(72);
+  expect(new Set(texts).size).toBe(144);
   for (const form of starForms) {
     for (const [index, item] of form.items.entries()) for (let choice = 0; choice < 4; choice++) {
       const answers = Array(index).fill(-1).concat(choice);
       const score = summarizeStar({ ...createStarSession(form.id, 'check'), answers });
       expect(score.correct, item.id).toBe(Number(choice === item.answer));
+    }
+  }
+});
+
+it('keeps Set 1 and Set 2 disjoint even when adaptive levels change',()=>{
+  for(const subject of ['math','reading']){
+    const pools=[1,2].map(set=>starForms.filter(f=>f.subject===subject && f.set===set).flatMap(f=>f.items));
+    const keys=pools.map(pool=>new Set(pool.map(q=>q.passage??q.prompt)));
+    for(const key of keys[0])expect(keys[1].has(key),key).toBe(false);
+    for(const [i,suffix] of ['','-2'].entries()){
+      let session=createStarSession(subject+'-adaptive'+suffix,'learn');
+      for(let k=0;k<34;k++){
+        const item=starSessionItems(session)[k];
+        expect(pools[i]).toContain(item);
+        expect(item.difficulty).toBe(['medium','easy','medium','hard'][k%4]);
+        const correct=k%4===1||k%4===2;
+        session=answerStarSession({...session,draft:(item.answer+(correct?0:1))%4});
+      }
+      expect(summarizeStar(session).correct).toBe(17);
     }
   }
 });

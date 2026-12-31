@@ -1,15 +1,28 @@
+import { secondReadingBank } from './star-reading-set2';
+import { secondMathBank } from './star-math-set2';
 import { readingBank } from './star-reading-bank';
 import { mathBank } from './star-math-bank';
-import { starDifficulties, type StarForm, type StarSubject } from './star-types';
+import { starDifficulties, type StarForm } from './star-types';
 export type { StarForm, StarItem, StarSubject } from './star-types';
-export const STAR_EDITION = '2026-12-reading-3';
-export const starForms: StarForm[] = (['reading', 'math'] as const).flatMap(subject => starDifficulties.map((difficulty, level) => ({
-  id: `${subject}-${level + 1}`, subject, title: `Test ${level + 1}`, difficulty,
-  items: subject === 'reading' ? readingBank(level) : mathBank(level)
+export const STAR_EDITION = 'grade4-two-sets';
+const subjects = ['reading', 'math'] as const;
+// The original IDs, order within each form and adaptive pool are part of saved attempts.
+const sets = [
+  { reading: readingBank, math: mathBank },
+  { reading: secondReadingBank, math: secondMathBank },
+];
+export const starForms = sets.flatMap((banks, index) => subjects.flatMap(subject =>
+  starDifficulties.map((difficulty, level) => {
+    const number = 3 * index + level + 1;
+    return { id: `${subject}-${number}`, subject, set: index + 1, title: `Test ${number}`, difficulty,
+      items: banks[subject](level) } satisfies StarForm & { set: number };
+  })
+));
+const routes = sets.flatMap((_, index) => subjects.map(subject => ({
+  id: `${subject}-adaptive${index ? '-' + (index + 1) : ''}`, subject, set: index + 1,
+  title: `Adaptive practice ${index + 1}`, difficulty: 'adaptive' as const
 })));
-export const starChoices = [...starForms, ...(['reading', 'math'] as const).map(subject => ({
-  id: `${subject}-adaptive`, subject, title: 'Adaptive practice', difficulty: 'adaptive' as const
-}))];
+export const starChoices = [...starForms, ...routes];
 export type StarSession = {
   formId: string; mode: 'learn' | 'check'; answers: number[]; draft: number | null;
   secondsPerItem: 0 | 120 | 180 | 240; remainingSeconds: number; deadline: number | null;
@@ -24,8 +37,9 @@ export function createStarSession(formId: string, mode: StarSession['mode'], sec
 export function starSessionItems(session: Pick<StarSession, 'formId' | 'answers'>) {
   const fixed = starForms.find(form => form.id === session.formId);
   if (fixed) return fixed.items;
-  const subject = session.formId.split('-')[0] as StarSubject;
-  const forms = starForms.filter(form => form.subject === subject);
+  const route = routes.find(choice => choice.id === session.formId);
+  if (!route) throw new Error('Unknown STAR practice route');
+  const forms = starForms.filter(form => form.subject === route.subject && form.set === route.set);
   if (forms.length !== 3) throw new Error('Unknown STAR practice subject');
   let level = 1;
   return Array.from({ length: 34 }, (_, index) => {

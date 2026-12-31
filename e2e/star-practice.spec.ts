@@ -61,11 +61,13 @@ test('feedback mode teaches and mobile layout fits the viewport', async ({ page 
 });
 
 
-for (const subject of ['reading', 'math']) test(`adaptive ${subject} route preserves questions, scores and answer state`, async ({ page }) => {
+for (const subject of ['reading', 'math']) for (const suffix of ['', '-2']) test(`adaptive ${subject}${suffix} route preserves questions, scores and answer state`, async ({ page }) => {
   await page.goto('/star');
   if (subject === 'math') await page.getByRole('button', { name: 'STAR Math practice' }).click();
+  const route = `${subject}-adaptive${suffix}`;
+  await page.locator('#star-form').selectOption(route);
   await page.getByRole('button', { name: 'Start 34-question test →' }).click();
-  const session = createStarSession(`${subject}-adaptive`, 'check');
+  const session = createStarSession(route, 'check');
   for (let i = 0; i < 34; i++) {
     const item = starSessionItems(session)[i];
     await expect(page.getByRole('heading', { name: item.prompt, exact: true })).toBeVisible();
@@ -76,6 +78,7 @@ for (const subject of ['reading', 'math']) test(`adaptive ${subject} route prese
       await page.getByRole('button', { name: 'Pause · save & exit' }).click();
       await page.reload();
       if (subject === 'math') await page.getByRole('button', { name: 'STAR Math practice' }).click();
+      await page.locator('#star-form').selectOption(route);
       await page.getByRole('button', { name: 'Resume · 2/34 answered' }).click();
       await expect(page.getByRole('radio').nth(item.answer)).toBeChecked();
     }
@@ -158,4 +161,34 @@ test('mobile math diagram and table include the complete stimulus without overfl
   await expect(page.getByRole('table')).toContainText('27');
   await page.screenshot({ path: '/tmp/star-mobile-table.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+});
+
+test('Set 2 gives immediate feedback and keeps the original Easy attempt separate',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/star');
+  const menu=page.locator('#star-form');
+  await menu.selectOption('reading-1');
+  await page.getByRole('button',{name:'Start 34-question test →'}).click();
+  await page.getByRole('radio').nth(1).check();
+  await page.getByRole('button',{name:'Pause · save & exit'}).click();
+  await menu.selectOption('reading-4');
+  await page.getByRole('checkbox',{name:/Show feedback/}).check();
+  await page.screenshot({path:'/tmp/star-set2-menu.png',fullPage:true});
+  await page.getByRole('button',{name:'Start 34-question test →'}).click();
+  const item=starForms.find(f=>f.id==='reading-4')!.items[0];
+  await page.getByRole('radio').nth(item.answer).check();
+  await page.getByRole('button',{name:'Next →',exact:true}).click();
+  await expect(page.getByRole('status')).toContainText(item.explanation);
+  await page.screenshot({path:'/tmp/star-set2-feedback.png',fullPage:true});
+  await page.getByRole('button',{name:'Next question →'}).click();
+  await page.getByRole('button',{name:'Pause · save & exit'}).click();
+  await page.reload();
+  await menu.selectOption('reading-1');
+  await page.getByRole('button',{name:'Resume · 0/34 answered'}).click();
+  await expect(page.getByRole('radio').nth(1)).toBeChecked();
+  await page.getByRole('button',{name:'Pause · save & exit'}).click();
+  await menu.selectOption('reading-4');
+  await page.getByRole('button',{name:'Resume · 1/34 answered'}).click();
+  await expect(page.getByText('Question 2 of 34',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
 });

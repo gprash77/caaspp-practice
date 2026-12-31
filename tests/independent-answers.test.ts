@@ -34,11 +34,37 @@ const starReading = [
    "Lane counts","height of the lamp","Six of Eight","long line might","equal amounts","by speaking"],
 ];
 
+const moreMath = [
+  [582+10,75,173+269,500-164,9*6,48/6,"2/6",5-2,"3/4",0.5,30+20,0.9,
+    32-17,4+4*3,"4 × 5 − 2",15/3,4*2+2*3,7,24,Math.ceil(17/5),7*3,6*4,36/4,2000-500,20+15,90-30,"Triangle",3,25-4,7+4,13-4,2+4,3*2,14-6],
+  [62715+100,4150,18439+25086,6012-3827,27*34,602/7,"12/20",11-4,"7/5",0.09,70+8,0.82,
+    180-76,16+4*9,"9 × 16 − 7",90/5,12*2+7*3,37,56,Math.ceil(98/8),16*9,19*4,184/8,5000-275,33+42,180-68,"Quadrilateral",1,225-16,26+18,41-18,5+4,7*6,53-18],
+  [941372+1000,64500,249875+467812,501006-247859,84*67,3861/9,"35/60",23-7,"13/8",1.05,80+17,1.08,
+    855-396,38+4*17,"18 × 28 − 13",376/8,28*2+16*3,83,84,Math.ceil(407/9),32*17,48*4,846/18,12000-1865,47+58,180-126,"Hexagon",0,729-49,59+47,84-47,11+4,16*12,106-37],
+];
+const moreReading = [
+  ["damp","measure","quietly","close","narrow","dry","mud","glad","under","borrow",
+   "Seeds from","cross the wet","spoon pocket","Tape one","At night","Art Supplies",
+   "Helpful","invite","broom handle","riding the bike","stage","small changes",
+   "silver thread","Tap, tap","Sweet cinnamon","Five friends","Hand","Excited",
+   "Another bench","nicest","fewer hooks","Families","two brothers","folding steps"],
+  ["detour","precise","retain","distinguish","infer","stable","revise","compare","reserved","spread",
+   "blowing sand","moisture escape","without power","harden","inspect their roofs","replaced a leaking pipe",
+   "helping Lin","better view","rhythm","cannot yet see","winter activity","shared moment",
+   "pulling in","slowing down","Cool and slippery","earlier train","long effort","Proud",
+   "four minutes","most delicious","especially fond","recording of the director","equal amounts","encourage families"],
+  ["legible","conflicting","provisional","redundant","implies","vulnerable","balanced","replica","verify","irregular",
+   "below the streets","Glare","view of more","dry repair","preparing food","combines dates",
+   "deserves","begin together","become a game","mistaken suspicion","slows her","Early mistakes",
+   "one living city","unresolved","working together","unnecessary","stages of","Grand language",
+   "One walker","eight dollars","both indoor","signed record","time of day","signed offer"]
+];
+
 describe("Second answer review", () => {
   for (const form of starForms) it(form.id, () => {
     const level = ["easy","medium","hard"].indexOf(form.difficulty);
     const reading = form.subject === "reading";
-    const reference = (reading ? starReading : starMath)[level];
+    const reference = (form.set === 2 ? (reading ? moreReading : moreMath) : (reading ? starReading : starMath))[level];
     expect(reference).toHaveLength(form.items.length);
     form.items.forEach((item, i) => {
       const matches = item.options.flatMap((choice, j) =>

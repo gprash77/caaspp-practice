@@ -1,5 +1,9 @@
 # CODEX HANDOFF
 
+## STAR Set 2
+
+The [STAR inventory](docs/star-alignment-review.md) now covers 408 questions. Set 2 adds Easy Test 4, Medium Test 5, Hard Test 6 and Adaptive practice 2 in both Reading and Math. Each adaptive session draws only from its own set. Existing v3 sessions and original form IDs are preserved. The new item files are lib/star-reading-set2.ts and lib/star-math-set2.ts.
+
 ## December 27, 2026 — Second answer review and Tests 19 and 20
 
 This update supersedes the 18-form inventory below. See [review coverage and limitations](docs/grade4-readiness.md). Grade 4 now has 20 forms with a difficulty filter. Forms 2–4 and 19–20 use bank 2026-12-27.2. Tests 6–18 use 2026-12-27.3 after varying numeric data in 12 Math CAT question positions. The ELA content and performance tasks are unchanged. Test 5 stays on 2026-12-27.1. Test 1 stays locked. Use tests/independent-answers.test.ts for separate expected solutions and lib/grade4-fresh.ts for the two new forms. Tests 6–18 share many patterns. Keep the unrelated tmp/ directory untracked.
