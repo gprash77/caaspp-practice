@@ -156,7 +156,7 @@ function ManualRubricForm({
   );
   const [comments, setComments] = useState(existing?.comments ?? "");
   const [noScore, setNoScore] = useState(existing?.noScore ?? false);
-  const [awardedPoints, setAwardedPoints] = useState(String(existing?.awardedPoints ?? 0));
+  const [awardedPoints, setAwardedPoints] = useState(String(existing?.awardedPoints ?? ""));
   const [traits, setTraits] = useState<Record<string, string>>(
     rubric.kind === "traits"
       ? Object.fromEntries(rubric.traits.map((trait) => [trait.id, String(existing?.traits?.[trait.id] ?? "")]))
@@ -165,7 +165,7 @@ function ManualRubricForm({
   const [errors, setErrors] = useState<string[]>([]);
 
   return (
-    <div style={{ borderTop: "1px solid #ffe082", marginTop: 14, paddingTop: 14 }}>
+    <div className="manual-score" style={{ borderTop: "1px solid #ffe082", marginTop: 14, paddingTop: 14 }}>
       <h4 style={{ margin: "0 0 12px" }}>Enter Manual Score</h4>
       {rubric.kind === "points" ? (
         <label style={{ display: "block", marginBottom: 10 }}>
@@ -225,7 +225,7 @@ function ManualRubricForm({
         className="retake-btn"
         onClick={() => {
           const outcome = createManualScore(rubric, {
-            awardedPoints: Number(awardedPoints),
+            awardedPoints: awardedPoints === "" ? undefined : Number(awardedPoints),
             traits: Object.fromEntries(Object.entries(traits).map(([key, value]) => [key, value === "" ? NaN : Number(value)])),
             noScore,
             scorerName,
@@ -650,10 +650,10 @@ function ResultsContent() {
                       <p style={{ margin: "0 0 8px", fontWeight: 600, color: "#e65100" }}>
                         Answer and Scoring Guide ({r.question.points} point{r.question.points > 1 ? "s" : ""}):
                       </p>
-                      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: "#555" }}>
+                      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: "#555", whiteSpace: "pre-line" }}>
                         {r.question.rubric}
                       </p>
-                      {r.question.explanation && (
+                      {!isPlaceholderExplanation(r.question.explanation) && r.question.explanation !== getManualAnswerKey(r.question) && (
                         <p style={{ margin: "8px 0 0", fontSize: 13, lineHeight: 1.6, color: "#555" }}>
                           <strong>Rationale:</strong> {r.question.explanation}
                         </p>

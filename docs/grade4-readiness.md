@@ -1,6 +1,6 @@
 # Grade 4 practice readiness
 
-Review date: December 27, 2026. See the [fresh official-source recheck](grade4-official-recheck.md) and the site’s `/alignment` parent reference for current source fingerprints, item links, known adaptations, and the Test 1 scoring correction.
+Reviewed December 31, 2026. The [blind review](grade4-blind-review.md) covers all 1,380 items and supersedes the earlier self-review below. See the [fresh official-source recheck](grade4-official-recheck.md) and the site’s `/alignment` parent reference for current source fingerprints, item links, known adaptations, and the Test 1 scoring correction.
 
 ## Available practice forms
 
@@ -25,7 +25,7 @@ Grade 4 opens by default. The homepage displays the writing purpose and relative
 | Narrative | 3, 7, 8, 9, 14, 17, 20 |
 | Opinion | 2, 10, 12, 15, 18 |
 
-Use the [official practice interface](https://www.caaspp-elpac.org/resources/preparation/practice-and-training-tests/) for the original controls. The released informational task and its locked data are unchanged. The scoring form now requires 1–4 for organization and development, 0–2 for conventions, or a separate NS decision. An adult must read the response. Previous Test 1 essay scores need review under the corrected rubric.
+Use the [official practice interface](https://www.caaspp-elpac.org/resources/preparation/practice-and-training-tests/) for the original controls. The released informational assignment is preserved. The Part 1 directions now count two research tasks. The scoring form now requires 1–4 for organization and development, 0–2 for conventions, or a separate NS decision. An adult must read the response. Previous Test 1 essay scores need review under the corrected rubric.
 
 Companion changes include corrected option letters in rubrics, distinct sixth-term choices in Tests 7–9, a corrected capitalization distractor in Test 4, explicit serial-comma directions, and varying delivery masses, travel times and capacity claims in Tests 11–18. Decimal and fraction requests enforce the named format. Grade 4 fields accept common equivalent numeric and clock forms when appropriate.
 

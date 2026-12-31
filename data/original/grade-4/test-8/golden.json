@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "0ae46168fb36b45cf1df7fef0c175a5caae0b6d310b1ee88053cf95e67b7306c",
+      "canonicalSha256": "94ade4d072076532c3404afcc49a057339e279100e69690949d62e157c25ed4a",
       "keys": [
         "D|B",
         "B",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "7a566b267612844048dbfc42196b72bb4e9ee4277048e394bd7bf68786266af7",
+      "canonicalSha256": "7dcd503fe86faccfb1501b6930e7c8d8abdcf5a8ced80999b00fbeee9c010455",
       "keys": [
         "40",
         "26|4",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "326c8a65d97c513e5e117271a9e19da1e104a622cc4ef2f773a5bc6796ba96d0",
+      "canonicalSha256": "75bd7bd639531902180266a48d077311db7accc45310216252038587338a8324",
       "keys": [
         "C",
         "D",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "d8cf73489fd7fe7e00f903e346f2257d5298d04e195e8e7304210008e4f31bfa",
+      "canonicalSha256": "79b2e6b65e6c9e6a869245cfac19d67e3d5468cde84eab7a7b88612852114955",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including scheduled group use increased while total visitor counts stayed similar. The pilot is limited because ten weeks did not include summer programs, long-term furniture repair, or every type of event.",
+        "Source 1 describes what planners should consider. Movable furniture and reservable areas can support reading, tutoring, making, and meetings, but flexibility works only when quiet access and clear schedules remain available. Source 3 gives a local example and reports that scheduled group use increased while total visitor counts stayed similar. The findings have a limit. Ten weeks did not include summer programs, long-term furniture repair, or every type of event.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the narrative writing rubric."
       ]

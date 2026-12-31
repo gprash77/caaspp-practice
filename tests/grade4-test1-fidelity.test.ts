@@ -49,7 +49,7 @@ describe("Grade 4 Test 1 official fidelity gate", () => {
       questions.forEach((question, index) => {
         expect(question.official?.itemNumber).toBe(index + 1);
         expect(question.official?.sourcePage).toBeGreaterThan(0);
-        expect(question.official?.bankVersion).toBe("2026-11-14.2");
+        expect(question.official?.bankVersion).toBe("2026-12-31.1");
       });
     }
   });
@@ -118,7 +118,8 @@ describe("Grade 4 independent scoring cases", () => {
     expect(scoreResponse(factor, ["8", "4", "1 2 4 8"]).status).toBe("incorrect");
 
     const comparison = questions.find((entry) => entry.id === 40029)!;
-    expect(scoreResponse(comparison, ["0", "2"]).status).toBe("correct");
+    expect(scoreResponse(comparison, ["0", "2"]).status).toBe("incorrect");
+    expect(scoreResponse(comparison, ["0", "3"]).status).toBe("correct");
     expect(scoreResponse(comparison, ["1", "9"]).status).toBe("correct");
     expect(scoreResponse(comparison, ["2", "1"]).status).toBe("incorrect");
 

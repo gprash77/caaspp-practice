@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "0f96b0fc1d48c0409d882caf96b29fb4f088e871bba35b8decb7e43ffbeb4bf0",
+      "canonicalSha256": "b91f49a90f2d97dc397bc021e2cb4d04e9b3c32d65a0f548223166e4983513db",
       "keys": [
         "A|B",
         "B",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "a22e9acc473a4d2cbd43a219ef22b8d6b9f66dbaa4e0eb6ef743ca9576dd1637",
+      "canonicalSha256": "4c9100bacdb789e95ca18d1647fbc2d19a6a27f696bf1e5f9b02e9ef24277a40",
       "keys": [
         "60",
         "65000|51",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "c903888adafc9c1f3d1e0ab3af43fadab2d1935e7a84fb4c026cf9bc55cc369b",
+      "canonicalSha256": "9675ee6d8fef7997e6173963f3361f7a950faaec361428048a3ebd8e54392e7e",
       "keys": [
         "D",
         "B",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "4d0c1a70a4cec0454aed3cef2451b0bd828f30ba0d1e8b83225b73764422c609",
+      "canonicalSha256": "61252a23192b419fed9050576be1fce03a3af67f0db542293cd84c2934d5e5cc",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. An observation platform can support learning without entering a stream, but safe siting and habitat effects need review. Source 3 gives a local example and reports that the number of visits to the platform rose from 18 to 24 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the narrative writing rubric."
       ]

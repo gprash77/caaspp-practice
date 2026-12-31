@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "4b9f9422984a09021893878c3ff176a75a11a7250b32c2835267a1559bf66928",
+      "canonicalSha256": "471cc235bf4f9fc46ae675003b689b48b4a9f7a3312ebfe6f56831acf1a87de8",
       "keys": [
         "B|C",
         "A",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "26eb0f3e215e047f02123e4f264babe3c18bfcef391dbc84b9755981c025a655",
+      "canonicalSha256": "8f5d7dfadd4146b623c17675e149628875126e3f1e282dc723d7b56ea965ac94",
       "keys": [
         "21",
         "23|18",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "5c3a127de114af1f572b8adf21fa8027b150bd50045e70260581b8a03996df06",
+      "canonicalSha256": "45361c9463ec7fe4641b05596b58214a31ca7df8f61f49917647651e73612900",
       "keys": [
         "C",
         "C",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "7edde072b98b92c45a10945a18c4ec34b10b70923f0e826b0d50b16df8f98113",
+      "canonicalSha256": "4e0e111a6f8f72f0203e68795a3b83db234821966c8119a19d1bdd49d00db49f",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. A tool library can reduce duplicate equipment, but supervision, safe storage, and maintenance determine its usefulness. Source 3 gives a local example and reports that the number of tools returned on time rose from 13 to 19 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the opinion writing rubric."
       ]

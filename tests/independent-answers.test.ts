@@ -148,7 +148,7 @@ for(let n=6;n<=18;n++) it("solves the displayed math problems for form "+n,()=>{
   });
   const [num1,den1,num2,den2]=data(11);
   const comparison=num1/den1>num2/den2?"greater":"less";
-  const methods=items[10].options!.filter(o=>/^(Use denominator|Compare cross)/.test(o.text));
+  const methods=items[10].options!.filter(o=>/^(Use denominator|Compare the numerators)/.test(o.text));
   for(const option of methods){
     expect(option.text).toContain("is "+comparison+" than");
     const vals=nums(option.text);
@@ -186,7 +186,7 @@ for(let n=6;n<=18;n++) it("solves the displayed math problems for form "+n,()=>{
     pick(3,/digit in the thousands place/,/digit in the ten-thousands/),[total-start,total-start],[groups*part,groups*size],
     pair(6,String(Math.floor(count/unit)),new RegExp("^"+count%unit+" remain")),pick(7,"("+a+" × "+b+") − "+c),
     grid(...classes),pair(9,/Add 5/,String(data(9)[0]+25)),pick(10,s+" × "+t+" = □"),
-    pick(11,/Use denominator /,/Compare cross/),String((length-used)*4)+"/4",pair(13,String(amount*3/8),"("+amount+" ÷ 8) × 3"),
+    pick(11,/Use denominator /,/Compare the numerators/),String((length-used)*4)+"/4",pair(13,String(amount*3/8),"("+amount+" ÷ 8) × 3"),
     grid(...matches),pair(15,left+(Number(left)>Number(right)?" > ":" < ")+right,/^Write 0\./),[yards*3,yards*36],grid("012","01","02"),
     [interval,interval],[Math.floor(supply/portion),supply%portion],[x*20,x*y],pair(21,w*z>u*v?"Greater than":"Less than",/^The estimate is/),
     pick(22,new RegExp("^Divide numerator.* by "+p/r+"\\."),new RegExp("^Multiply numerator.* by "+q/h+"\\.")),pair(23,"The "+mat.join("-by-")+" mat",/side lengths/),grid("01","2","1"),
@@ -233,12 +233,12 @@ for(let n=6;n<=18;n++) it("checks reading and listening evidence on form "+n,()=
     choices(items[3].partAOptions,/^They allowed/)+evidence(4,"partBOptions"),evidence(5),diagonal,
     choices(items[6].partAOptions,/^The mistake became/)+evidence(7,"partBOptions"),pick(8,/^They can show/),
     pick(9,/works through linked/),evidence(10),choices(items[10].partAOptions,/^Local conditions/)+evidence(11,"partBOptions",article.split("However, ")[1]),
-    evidence(12,"options",article.split("That benefit")[0]),diagonal,pair(14,/connected stages/,/simplifies/),evidence(15),
+    evidence(12,"options",article.split("\n").filter(line=>/^(The process begins|Finally,)/.test(line)).join(" ")),diagonal,pair(14,/connected stages/,/simplifies/),evidence(15),
     pick(16,/^After the unexpected/),pair(17,/^Because the surface/,/^As a result/),pick(18,/^The plan should begin/),
     pick(19,/^decreased by/),pair(20,/^belong$/,/nearer plural/),pick(21,/comma after ruler/,/comma after timer/),
-    pick(22,/^A fair investigation/),evidence(23,"options",experiment.split("team keeps ")[1].split(" the same")[0]),
+    pick(22,/the team controls conditions/),evidence(23,"options",experiment.split("team keeps ")[1].split(" the same")[0]),
     evidence(24,"partAOptions")+evidence(24,"partBOptions",experiment.split("One important limitation")[1]),
-    pick(25,/develops through connected/),diagonal,evidence(27),pick(28,/labeled diagram/,/measurement report/),
+    pick(25,/repeating observations/),diagonal,evidence(27),pick(28,/labeled diagram/,/measurement report/),
     pair(29,/specialist observed/,/One person's/),pick(30,/repeated comparison/,/fourth location/)
   ];
   items.forEach((q,i)=>solve(q,answers[i]));

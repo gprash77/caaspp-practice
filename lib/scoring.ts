@@ -22,7 +22,9 @@ export function parseNumericExpression(input: string): number | null {
     "⅝": 5 / 8,
     "⅞": 7 / 8,
   };
-  const normalized = normalizeAnswer(input).replace(/,/g, "");
+  const raw = normalizeAnswer(input);
+  if (raw.includes(",") && !/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw)) return null;
+  const normalized = raw.replace(/,/g, "").replace(/^\./, "0.");
 
   if (/^\d+(\.\d+)?$/.test(normalized)) {
     return Number(normalized);
@@ -90,6 +92,12 @@ function orderedFieldsMatch(question: Question, userAnswer: string | string[]): 
   return question.correctAnswer.every((correct, index) => {
     const field = question.responseFields?.[index];
     if (question.grade === 4 && !field?.acceptedAnswers && grade4ValueMatches(correct, userAnswer[index] ?? "")) return true;
+    if (question.grade === 4 && field?.acceptedAnswers && grade4ValueMatches(correct, userAnswer[index] ?? "")) {
+      const value = normalizeAnswer(userAnswer[index]);
+      if (field.label === "Improper fraction" && /^\d+\s*\/\s*\d+$/.test(value)) return true;
+      const mixed = value.match(/^\d+\s+(\d+)\s*\/\s*(\d+)$/);
+      if (field.label === "Mixed number" && mixed && Number(mixed[1]) < Number(mixed[2])) return true;
+    }
     const accepted = field?.acceptedAnswers ?? [correct];
     return accepted.some((answer) => normalizeAnswer(answer) === normalizeAnswer(userAnswer[index] ?? ""));
   });
@@ -146,6 +154,21 @@ function responseFields(userAnswer: string | string[]): string[] | null {
   return Array.isArray(userAnswer) ? userAnswer : null;
 }
 
+// Compare each supplied length, not just the sum. Regrouping tasks retain their explicit forms.
+function matchesFieldOption(options: string[], answer: string) {
+  const compact = (text: string) => normalizeAnswer(text).replace(/\s*([+/])\s*/g, "$1");
+  if (options.some(option => compact(option) === compact(answer))) return true;
+  if (options.every(option => option.includes("+"))) {
+    const parts = (text: string) => text.split("+").map(parseNumericExpression).sort((a,b) => Number(a) - Number(b));
+    const expected = parts(options[0]);
+    const actual = parts(answer);
+    return actual.length === expected.length && actual.every((part, i) => part !== null && part === expected[i]);
+  }
+  // Single-digit choices and explicitly regrouped fourths must keep the requested format.
+  return options.some(option => option.includes("/")) && !options.some(option => option.includes("+"))
+    && grade4ValueMatches(options[0], answer);
+}
+
 function constraintMatches(constraint: ResponseConstraint, userAnswer: string | string[]): boolean {
   const fields = responseFields(userAnswer);
   if (constraint.kind === "all") {
@@ -157,16 +180,15 @@ function constraintMatches(constraint: ResponseConstraint, userAnswer: string | 
   if (!fields) return false;
 
   if (constraint.kind === "field-equals") {
-    return normalizeAnswer(fields[constraint.index] ?? "") === normalizeAnswer(constraint.value);
+    const input = fields[constraint.index] ?? "";
+    return normalizeAnswer(input) === normalizeAnswer(constraint.value) || grade4ValueMatches(constraint.value, input);
   }
   if (constraint.kind === "field-one-of") {
-    return constraint.values.some(
-      (value) => normalizeAnswer(value) === normalizeAnswer(fields[constraint.index] ?? "")
-    );
+    return matchesFieldOption(constraint.values, fields[constraint.index] ?? "");
   }
   if (constraint.kind === "field-number") {
-    const value = Number(fields[constraint.index]);
-    if (!Number.isFinite(value)) return false;
+    const value = parseNumericExpression(fields[constraint.index] ?? "");
+    if (value === null || !Number.isFinite(value)) return false;
     if (constraint.integer && !Number.isInteger(value)) return false;
     if (constraint.min !== undefined && value < constraint.min) return false;
     if (constraint.max !== undefined && value > constraint.max) return false;
@@ -174,9 +196,9 @@ function constraintMatches(constraint: ResponseConstraint, userAnswer: string | 
     return true;
   }
   if (constraint.kind === "field-product") {
-    const multiplier = Number(fields[constraint.multiplierIndex]);
-    const product = Number(fields[constraint.productIndex]);
-    return Number.isFinite(multiplier) && Number.isFinite(product) && constraint.factor * multiplier === product;
+    const multiplier = parseNumericExpression(fields[constraint.multiplierIndex] ?? "");
+    const product = parseNumericExpression(fields[constraint.productIndex] ?? "");
+    return multiplier !== null && product !== null && Number.isFinite(multiplier) && Number.isFinite(product) && constraint.factor * multiplier === product;
   }
   if (constraint.kind === "linear-comparison") {
     const values = constraint.terms.map(({ index, coefficient }) => {

@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "4d219089de45741171168b31548f540251a49c3a6f2a7459ec631f72354c1a93",
+      "canonicalSha256": "9c67e3ff08eb770aed3b84408fbed319b40a5b7b3c93f6c14fa1a540c8d46666",
       "keys": [
         "A|D",
         "A",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "a7738f429ef5f7af79bf98bd7ba2110c8bda0d60281e39d5283da1f6c0b61037",
+      "canonicalSha256": "8ac0a5d474d4ebcc0bd344ffb7098d998a3284be006a1df84ddfd48103d6d618",
       "keys": [
         "24",
         "27|21",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "c8d876e6b44e52a491c052f2270b657d86f48d3f07a58554e9b87b265da6a5b7",
+      "canonicalSha256": "d88777381144da17968d883d293639c6ce59e981617b6b612622eceb27da3ae3",
       "keys": [
         "A",
         "B",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "d51f8abb24c1289e37dfb2863c0113b87d981e90268a0e1f2f57d33f2c9b2a0d",
+      "canonicalSha256": "be32d2a3c822f8fc0822510b7b7cc320d6ac1ecba7b60fa6fb9b26f7aac78512",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. Covered parking can protect some bicycles from rain, but space, drainage, and safe routes require planning. Source 3 gives a local example and reports that the number of bicycles parked under cover rose from 14 to 20 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the informational writing rubric."
       ]

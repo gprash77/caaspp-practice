@@ -45,6 +45,8 @@ export function fullWrite(test: number) {
     questionText: prompt + "\n\n" + directions + " " + sources + " Check spelling, punctuation and grammar.",
     correctAnswer: "Responses vary. Use the " + genre.toLowerCase() + " writing rubric.",
     rubric: [
+      "Task to assess — " + prompt,
+      ...(genre === "Opinion" ? ["Check how the writer addresses a different view and the planning requirements. Either position can earn full credit."] : []),
       "Organization/Purpose (1–4) — Look for " + focus + ". Check the opening, transitions and ending.",
       trait + " (1–4) — Look for " + development + ". " + sources,
       "Score each trait separately. 4 = effective and sustained throughout. 3 = clear and mostly developed with minor gaps. 2 = uneven or loosely connected, with important gaps. 1 = little focus or support, with only scattered details.",

@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "78bcc321971d23bb355cc44d862f7644a8bdec6f5494e1bb7c2cdc06feb69e35",
+      "canonicalSha256": "b2d77b685c68309b47618ff5156315a554b062257364d04c2f0d1b319dd1c905",
       "keys": [
         "B|A",
         "C",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "728ec13c85cae29aa2c67b4db25baaaa19aaefb0f80a5f01ccb7f3a84f1f2a6a",
+      "canonicalSha256": "cbe3b0250454281169cfa7a73319bafef638e497c5ee0f1f246eeb28042cc61c",
       "keys": [
         "16",
         "18|14",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "1ef1f018e1238829ac3c0c556b64a308b33a4818f2bb3a9ed53d963ed1b1663a",
+      "canonicalSha256": "0896126afd6cd89c12fcfe506ecf84971fd104668a75e1f95c32bfec80fc4860",
       "keys": [
         "D",
         "D",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "5cf0924c8d981768c1844c0686c1387bf2b3c288c47676582e0b26e9dc8bc4fa",
+      "canonicalSha256": "991950af1c204d79ccfc4ae5bd97dacebe5b1a502a269d2f9b10a0f5b405d1c0",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. Costume sharing can reduce duplicate purchases, but cleaning, fit, storage, and equal access need a plan. Source 3 gives a local example and reports that the number of costumes borrowed rose from 12 to 18 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the informational writing rubric."
       ]

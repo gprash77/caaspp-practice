@@ -4,21 +4,21 @@ Nia pressed a blue card against her clipboard so the wind would not carry it awa
 
 Their class was helping a local nature center count birds that crossed the cove. No one needed to identify a species. The students simply recorded how many birds crossed an imaginary line during each ten-minute block. Because Nia and Tomas watched from different sides, they had planned colored signals to keep their time blocks aligned.
 
-A green card meant “begin.” A red card meant “stop.” A blue card held sideways meant “repeat the last signal.” Before separating, they had tested the system from the dock. It had seemed impossible to confuse the colors.
+A green card meant “begin.” A red card meant “stop.” A blue card held sideways meant “repeat a signal.” Before separating, they had tested the system from the dock. It had seemed impossible to confuse the colors.
 
 At 9:00, Nia raised green. Tomas answered with green, and both wrote the starting time. For two blocks, their totals were close. Nia counted twelve crossings while Tomas counted eleven. A bird near the imaginary line could explain a difference of one.
 
 At 9:20, a gust bent the tall grass around Nia's deck. She lifted the red card to end the block, then reached for green. The red card twisted in her hand. For a moment, its white back faced the cove. She turned it and held it still.
 
-Tomas raised blue sideways.
+Across the cove, Nia saw what looked like a blue card held sideways.
 
 “Repeat?” Nia said, though he could not hear her. She showed red again, waited, and then raised green. Tomas answered green.
 
 During the next block, glare spread across the water. Nia counted carefully. At 9:30 she recorded nine crossings and raised red. Tomas did not answer. He was writing. After several seconds, he looked up and showed red, then blue.
 
-Nia repeated red. Tomas answered green.
+Nia repeated red, waited for Tomas to show red too, and raised green. Tomas answered green.
 
-By 10:00, Nia's page contained six ten-minute blocks. Tomas's signal at the end showed that he had recorded only five. Nia started to erase the time beside her fourth block, thinking she must have begun it too early. Then she stopped.
+By 10:00, Nia's page contained six ten-minute blocks. Across the cove, Tomas held up five fingers to show he had recorded only five. Nia started to erase the time beside her fourth block, thinking she must have begun it too early. Then she stopped.
 
 If she erased the disputed time, she would also erase the clue that their records had separated there. Instead, she drew a box around 9:30 and wrote, “Tomas delayed red; glare.”
 
@@ -38,7 +38,7 @@ Nia pictured the distant card against the bright water. From across the cove, a 
 
 For a moment, each student defended a different map of the same hour. Nia's map marked a delayed stop at 9:30. Tomas's map marked a missing start at 9:20. Both explanations fit part of what they remembered.
 
-They reconstructed the sequence without changing either page. Nia had written each time a card rose. Tomas had made a small slash whenever he understood a signal. At 9:20, Nia's page showed red, red, green. Tomas's showed red, a blank, then green at 9:30. That meant he had seen the final green but assigned it to the wrong purpose: he thought it ended the confusion rather than began a new block.
+They reconstructed the sequence without changing either page. Nia had written each time a card rose. Tomas had made a small slash whenever he understood a signal. At 9:20, Nia's page showed red, red, green. Tomas had marked the stop at 9:20, but the space for the next start was blank. His next start mark was at 9:30. “I saw your green at 9:20,” he told Nia. “I thought you were answering the green I had already shown. I was waiting for a fresh start.”
 
 The wind-distorted green card had started the problem. Their repeat rule had made it worse. Blue meant “repeat,” but it did not say which signal should be repeated. When several cards appeared close together, each person could make a different choice.
 
@@ -52,7 +52,7 @@ During lunch, Nia and Tomas redesigned the signals. Color would show the action,
 
 They tested the system from opposite ends of the dock. Then they moved behind railings where only the upper part of each card was visible. Finally, another student stood with the sun behind her and deliberately turned a card at an angle. When a color was uncertain, the card's position still gave information. When position was uncertain, blue requested the exact action again.
 
-The next morning, wind rippled the cove. At 9:20, Tomas's green card tilted, and sunlight distorted its color. Nia did not decide that it was blue. She raised blue to report uncertainty. Tomas lifted green overhead and held it there. Nia answered with the same signal, and both wrote 9:20.
+The next morning, wind rippled the cove. At 9:20, Tomas's green card tilted, and sunlight distorted its color. Nia did not decide that it was blue. She raised blue to report uncertainty. Tomas moved the green card slowly from side to side. Nia answered with the same signal, and both wrote 9:20.
 
 Their totals still differed by one or two birds in some blocks, as observations often did. Their time columns, however, matched. At the bottom of her page, Nia kept the boxed note from the first day. It no longer looked like evidence that someone had failed. It showed where two reasonable interpretations had separated—and where a better system had begun.`;
 
@@ -116,7 +116,7 @@ export const modelBuilding=`Listen to the presentation. Then answer the question
 
 A small model can help investigators compare building designs, but only if the test is fair. Today I will describe a classroom test of two model towers on a shaking platform.
 
-Both towers use the same number and size of craft sticks. They have the same height, base width, floor masses, and glue-drying time. Tower A has square wall frames. Tower B has one diagonal brace across each wall frame. The brace is the one planned difference.
+Both towers use the same craft sticks for their square frames. They have the same height, base width, floor masses, and glue-drying time. Tower A has square wall frames. Tower B has one diagonal brace across each wall frame. The brace is the one planned difference.
 
 The shaking platform moves side to side when a handle turns. For each trial, the investigator turns the handle ten times at the same marked speed. A ruler beside each tower records the greatest sideways movement at the roof. After the trial, the investigator checks for loose joints and lets the platform stop completely.
 

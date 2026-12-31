@@ -34,7 +34,7 @@ const proposals = [
 ];
 const experiments = [
   { question: 'Does increasing a model ramp’s height change how far a ball rolls?', variable: 'the ramp height', controls: ['the ball', 'the floor surface'], readings: ['the lower ramp sending the ball 15 centimeters', 'the higher ramp sending it 27 centimeters', 'a repeated higher-ramp trial sending it 26 centimeters'], conclusion: 'the ball rolled farther from the higher ramp in these trials' },
-  { question: 'Does a shade cover change a container’s temperature under a lamp?', variable: 'the presence of a shade cover', controls: ['the container type', 'the heating time'], readings: ['the uncovered container reaching 28 degrees Celsius', 'the covered container reaching 22 degrees Celsius', 'a repeated covered trial reaching 23 degrees Celsius'], conclusion: 'the covered container stayed cooler in these trials' },
+  { question: 'Does a shade cover change a container’s temperature under a lamp?', variable: 'the presence of a shade cover', controls: ['the container type', 'the heating time'], readings: ['the uncovered container reaching 28 degrees Celsius', 'the covered container reaching 22 degrees Celsius', 'a repeated covered trial reaching 23 degrees Celsius'], conclusion: 'the covered container reached a lower temperature in these trials' },
   { question: 'Does a channel’s shape change how soon water reaches its outlet?', variable: 'the channel shape', controls: ['the poured water amount', 'the tray slope'], readings: ['the original channel taking 20 seconds', 'the changed channel taking 12 seconds', 'a repeated changed-channel trial taking 13 seconds'], conclusion: 'the changed channel delivered water to the outlet sooner in these trials' },
   { question: 'Does adding a cushion change how loudly a model door closes?', variable: 'the presence of a cushion', controls: ['the release angle', 'the microphone position'], readings: ['the uncushioned door producing a reading of 80 on the classroom sound meter', 'the cushioned door producing a reading of 65', 'a repeated cushioned trial producing a reading of 66'], conclusion: 'the cushion reduced the measured closing sound in these trials' },
   { question: 'Does covering a soil model change how much water remains?', variable: 'the surface covering', controls: ['the starting water amount', 'the heating time'], readings: ['the uncovered model retaining 20 grams of water', 'the covered model retaining 32 grams', 'a repeated covered trial retaining 31 grams'], conclusion: 'the covered model retained more water in these trials' },
@@ -50,8 +50,18 @@ const vocabulary = [
   ["compact", "small enough to fit in the sorting tray"],
   ["original", "made at the time of the event"],
   ["level", "even with the reference mark"],
-  ["immediate", "happening without a pause"],
+  ["immediate", "happening immediately after the scene ends and the signal is given"],
 ];
+const pilotMeasures = [
+  ['Costumes borrowed', 'washing costumes between loans took extra time'],
+  ['Tools returned on time', 'cleaning and checking tools took extra staff time'],
+  ['Bicycles parked under cover', 'clearing water from the entrance took extra time'],
+  ['Projects using leftover materials', 'sorting safe scraps took extra staff time'],
+  ['Items repaired', 'checking repaired items took extra staff time'],
+  ['Audio tours completed', 'visitors who wanted spoken directions found the guides helpful, but visitors who needed written directions asked for transcripts'],
+  ['Visits to the platform', 'maintaining the path to the platform took extra time'],
+  ['Students attending rehearsals', 'preparing the stage took extra staff time'],
+] as const;
 const seeds = [7, 8, 9, 10, 11, 13, 14, 16];
 export const expandedSourceConfigs: Phase4SourceConfig[] = topics.map((topic, i) => {
   const [setting, character, partner, title, task, mistake] = topic, [infoTitle, subject, process, term, termMeaning, benefit, limitation, comparison] = processes[i];
@@ -64,10 +74,10 @@ export const expandedSourceConfigs: Phase4SourceConfig[] = topics.map((topic, i)
     information: { title: infoTitle, subject, process: [...process], term, termMeaning, benefit, limitation, comparison },
     listening: [
       { title: `Testing a ${['Cardboard Ramp', 'Shade Cover', 'Drainage Channel', 'Door Cushion', 'Soil Cover', 'Reflective Marker', 'Filter Screen', 'String Telephone'][i]}`, subject: `a classroom ${['ramp', 'shade', 'drainage', 'cushioning', 'soil-cover', 'visibility', 'filter', 'sound-transfer'][i]} model`, question: experiment.question, changedVariable: experiment.variable, controls: [...experiment.controls], measurements: [...experiment.readings], conclusion: experiment.conclusion, limitation: 'the model and these fictional practice observations do not establish safety or results for every real setting' },
-      { title: `A Closer Look at ${subject}`, subject: `${subject} observations`, stages: [...process], evidence: ['measurements repeated at marked locations', 'records of the conditions during each trial'], conclusion: 'linked stages and local conditions help explain the observed result', limitation: 'one demonstration cannot establish the result for all conditions' }
+      { title: `A Closer Look at ${subject}`, subject, stages: [...process], evidence: ['measurements repeated at marked locations', 'records of the conditions during each trial'], conclusion: 'linked stages and local conditions help explain the observed result', limitation: 'one demonstration cannot establish the result for all conditions' }
     ],
-    pt: { title: ptTitle, issue, explanationFocus, requirements: requirements as [string, string, string], pilot: { scope: `a fictional center testing the idea for ${6 + i * 2} weeks with two groups`, resultA: 'completed activities increased during the second half of the pilot.', resultB: 'more participants described the arrangement as useful after a small adjustment.', concern: 'Staff needed more maintenance time than forecast, and one access route required adjustment before all participants could use it.', limitation: 'the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.' }, table: { rowHeader: 'Pilot measure', columns: ['First half', 'Second half'], rows: [{ label: 'Completed activities', values: [12 + i, 18 + i] }, { label: 'Weekly maintenance hours', values: [3 + i, 4 + i] }, { label: 'Accessible work areas after adjustment', values: ['4 of 4', '4 of 4'] }] } },
-    research: [`${subject} methods`, `${issue} costs`, `${issue} outcomes`],
+    pt: { title: ptTitle, issue, explanationFocus, requirements: requirements as [string, string, string], pilot: { scope: `a fictional center testing the idea for ${6 + i * 2} weeks with two groups`, resultA: `the number of ${pilotMeasures[i][0].toLowerCase()} rose from ${12+i} to ${18+i} in the second half of the pilot.`, resultB: 'more participants described the arrangement as useful after a small adjustment.', concern: `Staff reported that ${pilotMeasures[i][1]}. One access route also needed adjustment.`, limitation: 'the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.' }, table: { rowHeader: 'Pilot measure', columns: ['First half', 'Second half'], rows: [{ label: pilotMeasures[i][0], values: [12 + i, 18 + i] }, { label: 'Weekly maintenance hours', values: [3 + i, 4 + i] }, { label: 'Accessible work areas after adjustment', values: ['4 of 4', '4 of 4'] }] } },
+    research: [`how to study ${subject}`, `running ${issue}`, `the results of ${issue}`],
     writingContexts: [`a story set in ${setting}`, `an explanation of ${subject}`, `a proposal for ${issue}`, '', '', `a conversation at ${setting}`]
   };
 });

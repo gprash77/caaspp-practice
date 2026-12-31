@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "efc56595421e0834ffb11b20038f5e641d4c1e3e8c7ac83023fd31b244e85f88",
+      "canonicalSha256": "ecb3c5da78592319b375a75cd64fc2b8bd22d1d959abbd9782914fda4e5cd066",
       "keys": [
         "D|C",
         "C",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "ad769b2a823e400a242265053f0bb2af648e4807e10856443557f8943c81356f",
+      "canonicalSha256": "ffef8246bf9df55dc835c84996694d768875928ad471e8c6e16e63f792e0eeb1",
       "keys": [
         "36",
         "80|8",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "5a62188672d5f58f5b1e98b4348441b31e4dc3e00d337a7547096aa1e46b4ba9",
+      "canonicalSha256": "3086b5dbfb24d055c624f0d9c558ba51a34d72b04be326aab116eff78d8ad754",
       "keys": [
         "D",
         "C",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "25f18f4c2c19a515f23a78032dfaea0dea55875d1412f074ca8c185c0202ec86",
+      "canonicalSha256": "7b43d29116585ad3a1652a7dc6256bb4518501778c207cf24dc9bdd2774b56b5",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including all scheduled groups completed a section and cleanup time fell after storage labels were added. The pilot is limited because a temporary panel over eight Saturdays does not establish yearly cost, weather damage, or neighborhood response.",
+        "Source 1 describes what planners should consider. A public art wall can provide a legal place for changing artwork and community messages, but it needs a clear purpose, fair access, and regular care. Source 3 gives a local example and reports that all scheduled groups completed a section and cleanup time fell after storage labels were added. The findings have a limit. A temporary panel over eight Saturdays does not establish yearly cost, weather damage, or neighborhood response.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the narrative writing rubric."
       ]

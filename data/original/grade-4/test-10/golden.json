@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "42babb302e4680bc796ba4272f899edebab8d165a7a24818da489c85bd5b78ad",
+      "canonicalSha256": "67f4b260591416a1f2aab4bbbe97358eb46a4a38aed3924011969b0edcf70956",
       "keys": [
         "A|B",
         "C",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "cab5e7c7905801ae2bf3b4da56cf75326841af2cd5e6ea0467b2b4ac491b48cd",
+      "canonicalSha256": "9bb691a81e48033c6ddc5b6b2188812b86700405056b575ea69181576d634c1c",
       "keys": [
         "36",
         "7|5",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "701295a2b9053800cb1adaeadaae2438c70f3df10274b2dc01f8295dd47558b6",
+      "canonicalSha256": "842739a48600462fcfb54ea75b19aacc02a070f870978fcad7bb409049ddf224",
       "keys": [
         "A",
         "D",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "2d4626969f6ec24b81485441d5378a63957025f929ee04c4db25e92f5442af04",
+      "canonicalSha256": "81196f1a1aa3cc1aede95c333aa8d1cfde2f5c03b377679fb5b5119fb2b4b977",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including discarded single-use packages fell substantially during pilot days. The pilot is limited because fourteen weeks did not include a full school year, summer storage, equipment replacement, or every menu type.",
+        "Source 1 describes what planners should consider. Reusable containers can reduce discarded packaging, but their full effect depends on washing, return rates, replacement, food safety, and the resources used to operate the system. Source 3 gives a local example and reports that discarded single-use packages fell substantially during pilot days. The findings have a limit. Fourteen weeks did not include a full school year, summer storage, equipment replacement, or every menu type.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the opinion writing rubric."
       ]

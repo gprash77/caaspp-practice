@@ -1,7 +1,7 @@
 import sources from '../data/official/grade-4/test-1/sources.json';
 import { listAvailableAssessments } from './assessment-manifest';
 import { getQuestions } from './questions';
-export const auditDate = 'December 27, 2026';
+export const auditDate = 'December 31, 2026';
 export const officialResourceIndex = sources.resourceIndex;
 export const officialAuditSections = sources.sections.map(source => {
   const [, subject, type] = source.id.split('-');

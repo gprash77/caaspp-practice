@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "fe5282eb8067e8c9df7044df04e98281a28263dc76f71a71ef9dd5eddaca6a7b",
+      "canonicalSha256": "7cf60adc3bf1e298847abbfb07f2a8a264ba7a3d78bda7963054a7adacd2ece2",
       "keys": [
         "C|B",
         "C",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "9255a03489ecb44dedad3af464dd63a3038677943fbb0ffae1967e375764298d",
+      "canonicalSha256": "ff0653d89601d72ed67328de5204accea3ba8ca8426c9d09de0b7c8e915bf5df",
       "keys": [
         "31",
         "33|26",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "9d12a4472327f2ff64861ad0e42d2eb2bf7831443bcac33e9e9777ea30d599f7",
+      "canonicalSha256": "6adefb8171bb06477fed87de4c5d0d2ec78fae905177a5218e768fd0bf90313d",
       "keys": [
         "D",
         "D",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "4ce1004da8d9d846d9069123a9d92e421f3a9554c60dfc6ad6924eddf051e440",
+      "canonicalSha256": "57438fdd733912d5cb2ddf91d972372da656677ce3aff058cd1c6039b0711bc4",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. Reusing suitable materials can reduce waste, but safe selection, sorting, and storage take effort. Source 3 gives a local example and reports that the number of projects using leftover materials rose from 15 to 21 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the narrative writing rubric."
       ]

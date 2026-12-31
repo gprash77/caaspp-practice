@@ -1355,6 +1355,21 @@ body {
   transition: width 0.5s ease;
 }
 
+.manual-score :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  margin-top: 4px;
+  width: min(100%, 26rem);
+  padding: 7px 10px;
+  background: white;
+  color: #253449;
+  border: 1px solid #8796a8;
+  border-radius: 5px;
+}
+
+.manual-score input[type="number"] {
+  max-width: 6rem;
+}
+
 .question-review {
   border: 1px solid #e0e0e0;
   border-radius: 6px;

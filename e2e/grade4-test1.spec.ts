@@ -219,3 +219,25 @@ test.describe("Grade 4 Test 1 official baseline", () => {
     expect(viewportLayout.overflow, JSON.stringify(viewportLayout)).toBeLessThanOrEqual(1);
   });
 });
+
+test("shows worked reasoning and saves partial credit on the chalk task", async ({ page }) => {
+  await startGrade4(page, "Mathematics — Performance Task");
+  const dots = page.locator(".tds-progress-dots .tds-dot");
+  await dots.nth(2).click({force:true});
+  await page.locator(".short-answer-input").fill("I found 108. More chalk is needed.");
+  await dots.last().click({force:true});
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByRole("button", {name:"SUBMIT TEST"}).click();
+  const chalk = page.locator(".question-review").nth(2);
+  await expect(chalk).toContainText("needs 12 more");
+  await expect(page.locator(".question-review").last()).toContainText("Three quarters remain");
+  await chalk.getByLabel("Scorer name").fill("Parent");
+  await expect(chalk.getByLabel("Awarded points")).toHaveValue("");
+  await chalk.getByRole("button", {name:"SAVE MANUAL SCORE"}).click();
+  await expect(chalk.getByRole("alert")).toContainText("from 0 to 2");
+  await chalk.getByLabel("Awarded points").fill("1");
+  await chalk.getByRole("button", {name:"SAVE MANUAL SCORE"}).click();
+  await expect(chalk).toContainText("Manually Scored (1/2)");
+  await page.reload();
+  await expect(chalk).toContainText("Manually Scored (1/2)");
+});

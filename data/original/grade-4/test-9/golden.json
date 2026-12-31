@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "be777734cca623c52a8b7a443629d148b5081908c091777504a663e251a3daa6",
+      "canonicalSha256": "1c492f366ae771b59c595d92849c5a2cbb13890f80090eec7a501b8c3745a21f",
       "keys": [
         "D|B",
         "C",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "72d3d69d604894c8840a012227befc57d65015193833af81442e64f35e50bf0a",
+      "canonicalSha256": "72003ac3f582a25ac57393e1fab033676ca75f9136710c6132f3e104bb9d9667",
       "keys": [
         "48",
         "54000|6",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "34b9a6d66ce0b47bf3b58a29a8133f852681d14e0963d7b23adc9b63f787a9a2",
+      "canonicalSha256": "9dc45d26b72af53ffd72b474c7d478c9073682384b704372a4e356910e3e5bdf",
       "keys": [
         "C",
         "B",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "0e20dd53d2a81d6a8907b73967090ef6da1c04d24ca33c70d08c89c1e2954877",
+      "canonicalSha256": "0e17b007f85a1c46e6729f58083d2c6fb646554703705925b5241cde4621cc38",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including midday surface temperature under the shade structure averaged lower than the uncovered comparison point. The pilot is limited because a temporary installation cannot establish mature-tree shade, yearly maintenance, or long-term neighborhood use.",
+        "Source 1 describes what planners should consider. A small park can add shade, seating, habitat, and a gathering place on a limited site, but the design must account for access, water, maintenance, and nearby uses. Source 3 gives a local example and reports that midday surface temperature under the shade structure averaged lower than the uncovered comparison point. The findings have a limit. A temporary installation cannot establish mature-tree shade, yearly maintenance, or long-term neighborhood use.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the narrative writing rubric."
       ]

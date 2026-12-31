@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "5bac2bcec30ad3c52de235abde6ae02fb6c56e30ab9e85bba063e3979b970561",
+      "canonicalSha256": "db04ec4548ceee4a065ae6080a6739a406861f9b653aa1b9f3a752506d7ec2e1",
       "keys": [
         "D|C",
         "A",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "804c2ac4d17b30d74ca3452c73153daf3c31f84f1105ff8e1638ed890c9254b1",
+      "canonicalSha256": "2755bd79d0dc73d16b574eb19ab69f306e93c4dae3bbe9b046d3dd208264d6b9",
       "keys": [
         "70",
         "75000|59",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "ac25f9fb4ae0c0453e4d0785d8ea4b1783ffeb021ea85d8227751d8d8d11a759",
+      "canonicalSha256": "27bf27aa544d9ac696df8e205d022335630be432b483a19c533cd6c83acb85b0",
       "keys": [
         "B",
         "D",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "e9590edd2287d45f897d7db3fcaa5bd7fed3e7a2161d97c6674450667e15eb50",
+      "canonicalSha256": "41942f8d210b8d7dc84b1e6e047edc5d86de6c820fd5765772c47505f8a44e53",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. Theater can support communication and cooperation, but time, access, supervision, and costs need careful planning. Source 3 gives a local example and reports that the number of students attending rehearsals rose from 19 to 25 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the opinion writing rubric."
       ]

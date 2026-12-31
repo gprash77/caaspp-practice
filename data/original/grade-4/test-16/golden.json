@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "acecf13911285a9038b0a3b71c4a5e22be44d4cb7016707210f0dc14dc90f00c",
+      "canonicalSha256": "8ed91059896cb2b507d20a85c7126edd5f2c0de111e28a6735b0447f9e5318d9",
       "keys": [
         "D|A",
         "B",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "2a0bc52a62900087a1ccbd03ee5483da6391241982d93676ad23925c3962fb75",
+      "canonicalSha256": "a59e605ddc793311a05ad4a840a4e1b0c0a5358cd8cf595ef4ab701fc069a2bb",
       "keys": [
         "48",
         "54000|42",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "3166718a5e87384168db22eea045c4fa41adeac422f1c3b088be14d17fea9885",
+      "canonicalSha256": "2b092016491b1ef5ad53d704eac4dd65e28f32bdf39e6fe4da861f24f6e6aa76",
       "keys": [
         "C",
         "A",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "ddb4901c95e63977f6f141b9d0d4b3b6678f60b69ce86c5fcd7ff57af79db365",
+      "canonicalSha256": "2917d137e70dfb23654f2a0e448781724f8a556da334e3184afc55910dc2f39c",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. Audio guides can provide explanations, but content quality, device care, noise, and alternatives require planning. Source 3 gives a local example and reports that the number of audio tours completed rose from 17 to 23 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the informational writing rubric."
       ]

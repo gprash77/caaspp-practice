@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.2",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "7284adebeb920b6e3ce7f435603715240de0ea32647d63e3699fea85e30666f8",
+      "canonicalSha256": "e9f942008abc2877b7717c148ffac4fba491ca64c9f092f9bde60f50df3871c9",
       "keys": [
         "800",
         "C",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "448129c4abeaa96387ace2e74742617c22a00c06cf60da529d47c3639549bc84",
+      "canonicalSha256": "c85b56517981f6b89e8f604246f1a93ad901fb1075b1372962f86d189bd0d873",
       "keys": [
         "20",
         "345",
@@ -91,7 +91,7 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "be8c47080206bb14724de41d32c8648f6e129c217273f593466be1efd3efce9c",
+      "canonicalSha256": "68db1c086fd6bb11da3bb02dd2c7f98cd4bdc463bab6c597047b5470d1fed210",
       "keys": [
         "The guide explains that a single sticker leaves open gaps. The log describes reflected branches breaking into pieces after the dots went up.",
         "0:2|1:0|2:1",

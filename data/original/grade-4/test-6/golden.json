@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "c8d6750992275ad39bfd34f578cc278a871bc1235e1ce60c3ded9a0c486c425d",
+      "canonicalSha256": "2035bafa18f3e888d2cd58dd87819df8f0e59b0d741d5fe3a94027722c35e9d2",
       "keys": [
         "C|B",
         "A",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "d57a8c3cc2c57ab79e3580c830fc7a56ab21f8460f273f7424931f18ebe515ae",
+      "canonicalSha256": "eaf4fe694aba77ae3cab1f75b8ba2054182f18d7493206d194020997986730ac",
       "keys": [
         "16",
         "18|9",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "c67856e290544ad44975ac6a040b69c7a07b22718e477f8474f27ad46049a745",
+      "canonicalSha256": "b38ef369c25dc693ce554ce4adfeb8cc3ce7d33662da0dcfab4a2b7bf61ba65a",
       "keys": [
         "D",
         "C",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "b2a75de267fa30a701d192d4b882f416d5e946de0635fe3eb1848d8ba09d09c7",
+      "canonicalSha256": "67b610b0b670fb612340e192cf83c7510e751127b55a61915a60efc93b7a71bf",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including students stayed on reading tasks for a slightly larger share of the period outdoors. The pilot is limited because six weeks with two classes does not show year-round use, maintenance cost, or results for every reader.",
+        "Source 1 describes what planners should consider. Outdoor reading spaces can offer fresh air and a different place to read, but the design must support actual reading rather than simply move students outside. Source 3 gives a local example and reports that students stayed on reading tasks for a slightly larger share of the period outdoors. The findings have a limit. Six weeks with two classes does not show year-round use, maintenance cost, or results for every reader.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the informational writing rubric."
       ]

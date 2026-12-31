@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.2",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "7ac0918bd256cdf9bedc49aa1a5f5f2b9003237db880d9450b1036c478e20101",
+      "canonicalSha256": "50dcade5fa1248e632e51b7177feb5fe9233909d3493a14edb6f297905863339",
       "keys": [
         "650000",
         "B",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "5218819210282eafcd88671cf1d75eed5a9ef8c2e222477de25083a051a8d8d5",
+      "canonicalSha256": "4e5cab54dd67b9ec17e750e4fe0b12007a209f0bbc3831a8256d26db7471d45f",
       "keys": [
         "A",
         "B",
@@ -91,7 +91,7 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "c024d9bf95a569bdf1c75c46e82622d5917ecb76d304bfb8f977b1e21b07d3a5",
+      "canonicalSha256": "057244e90dd0ed4fb9adcfbb7767fac452e01812250b2f0391538f845ed43db1",
       "keys": [
         "Source 1 explains possible causes of lunch-line delays and ways to test changes, while Source 2 gives requirements any plan must meet, such as accessible routes and enough time to eat.",
         "0:0|1:0|1:1|2:2",

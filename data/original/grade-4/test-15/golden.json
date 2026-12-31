@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.3",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "700e17e51416bad88d4dc367894d694c8988d68a2191e6b00707b929a2959fcb",
+      "canonicalSha256": "53ff8aaf112acc3cd3276a750537d8f551d9b0a20b8acb62b70bb53f3d9086cd",
       "keys": [
         "C|B",
         "D",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "651d75c3d68dbed19d7de8e8992e0c963f09ed455b0bd87303935e394b23d943",
+      "canonicalSha256": "2cbed0ee5277d92655ae46d38487eb5eb6be4cb2c427662ee535a5e0da1410d1",
       "keys": [
         "37",
         "41|32",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "4333b313ad6aa3a0d39f3b31acc2ade2a7b01f749584f6f0cbd30c3d93e43760",
+      "canonicalSha256": "b9c0eb707f948a253b2e6843239fc482df210c9d0911c7b254f638e16bb10a08",
       "keys": [
         "A",
         "B",
@@ -91,9 +91,9 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "4ee4e8210b6b0b46232f3702b29d4e7da6dd6b2fb8e374f991796e30c2a1bf33",
+      "canonicalSha256": "45620cfc9147fc73713b81772c7c63a8ab05ae5fc1687fe2f7190d374b7e116e",
       "keys": [
-        "Source 1 explains the planning idea and how it should be evaluated. Source 3 reports local pilot measurements, including completed activities increased during the second half of the pilot. The pilot is limited because the pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
+        "Source 1 describes what planners should consider. Repair workshops can extend the life of suitable objects, but skill, supervision, and safety limits matter. Source 3 gives a local example and reports that the number of items repaired rose from 16 to 22 in the second half of the pilot. The findings have a limit. The pilot did not include every season, a full replacement cycle, or every group that might use the service. Further trials should include quieter and busier periods and record every required access check.",
         "0:0|1:1|1:2|2:2",
         "Responses vary. Use the opinion writing rubric."
       ]

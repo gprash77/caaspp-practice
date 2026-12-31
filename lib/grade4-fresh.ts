@@ -24,6 +24,15 @@ function number(standard:string,questionText:string,answer:number,explanation:st
   return {standard,questionText,type:"text-input",correctAnswer:String(answer),explanation,
     scoringRule:{kind:"numeric-equivalent",acceptedValues:[answer]}};
 }
+function twoPointFields(task: Task): Task {
+  const [first, second] = task.correctAnswer;
+  const constraints = [first, second].map((value, index) => ({kind:"field-equals" as const, index, value}));
+  return {...task, points:2, rubric:"Award 1 point for each correct entry. Give 0 if neither is correct.",
+    scoringRule:{kind:"partial-credit",tiers:[
+      {points:2,constraint:{kind:"all",constraints}},
+      {points:1,constraint:{kind:"any",constraints}},
+    ]}};
+}
 function fields(standard:string,questionText:string,labels:string[],answers:number[],explanation:string):Task {
   return {standard,questionText,type:"multi-input",correctAnswer:answers.map(String),explanation,
     responseFields:labels.map(label=>({label})),scoringRule:{kind:"ordered-fields"}};
@@ -35,14 +44,14 @@ function match(standard:string,questionText:string,gridRows:string[],gridColumns
 }
 function explain(standard:string,questionText:string,explanation:string):Task {
   return {standard,questionText,explanation,type:"short-answer",correctAnswer:explanation,points:2,dok:3,
-    rubric:"2 points for a supported answer with both details below. 1 point for one accurate detail. 0 for neither. Accept equivalent reasoning. "+explanation,
+    rubric:"2 points for a supported answer with both details in the example. 1 point for one accurate detail. 0 for neither. Accept equivalent reasoning.",
     scoringRule:{kind:"manual-rubric"}};
 }
 const math19:Task[]=[
   number("4.NBT.A.1","How many groups of 100 make the value of the 8 in 382,405?",800,"The 8 stands for 80,000. Divide by 100."),
   choice("4.NBT.A.2","Which number is between 49,890 and 49,908?",["49,809","49,880","49,901","49,918"],"C","49,901 is 11 above the lower limit and 7 below the upper limit."),
   number("4.NBT.A.3","What is the smallest whole number that rounds to 3,600 to the nearest hundred?",3550,"3,550 is halfway and rounds up. One less rounds down."),
-  number("4.NBT.B.4","A counter reads 30,006. After 8,749 tickets are scanned, what does it read?",38755,"Add the new tickets to 30,006."),
+  number("4.NBT.B.4","A counter reads 30,006 and increases by one for each ticket scanned. After 8,749 tickets are scanned, what does it read?",38755,"Add the new tickets to 30,006."),
   fields("4.NBT.B.5","Complete 26 × 14 by splitting 14 into 10 and 4.",["26 × 10","26 × 4","26 × 14"],[260,104,364],"Combine 260 and 104."),
   number("4.NBT.B.6","A shop packs 672 beads equally into 7 jars. How many go in one jar?",96,"7 × 90 = 630. Another 6 groups of 7 make 42."),
   choice("4.OA.A.1","A red kite costs $24. That is 3 times the blue kite’s price. Which equations find the blue price b?",["24 ÷ 3 = b","24 + 3 = b","24 × 3 = b","3 × b = 24"],"AD","Three equal blue prices make 24."),
@@ -58,7 +67,7 @@ const math19:Task[]=[
   match("4.MD.C.5","Match each turn with its angle.",["Half turn","Quarter turn","Three quarters of a turn"],["90°","180°","270°"],["0:1","1:0","2:2"]),
   number("4.MD.A.2","A movie ends at 4:12 p.m. It began at 2:48 p.m. How many minutes did it last?",84,"12 minutes to 3, then 60 to 4, then 12 more."),
   number("4.MD.A.3","A rectangular pond covers 63 square meters. It is 7 meters wide. How many meters of fencing enclose it?",32,"The length is 9. Double the sum of 7 and 9."),
-  {...fields("4.OA.A.3","An orchard packs 135 pears into boxes of 8. Only full boxes ship. How many boxes ship and how many pears stay?",["Boxes shipped","Pears left"],[16,7],"16 × 8 = 128 and 135 − 128 = 7."),points:2},
+  twoPointFields(fields("4.OA.A.3","An orchard packs 135 pears into boxes of 8. Only full boxes ship. How many boxes ship and how many pears stay?",["Boxes shipped","Pears left"],[16,7],"16 × 8 = 128 and 135 − 128 = 7.")),
   choice("4.NBT.B.5","Lena claims 39 × 6 is 239. Which check disproves her claim?",["39 is almost 40.","Six groups of 39 must give an even number.","239 is less than 240.","39 is greater than 6."],"B","A multiple of six is even, but 239 is odd."),
   choice("4.NF.A.2","Why might half of one sandwich be more food than three quarters of another?",["The first sandwich could be much larger.","Halves always exceed quarters combined.","3/4 equals 1/2.","Only the numerator matters."],"A","Comparing these fractions alone assumes equal wholes."),
   choice("4.G.A.2","Which facts must be true about every rectangle?",["Its four sides are equal.","It has four right angles.","Opposite sides are parallel.","It has exactly one line of symmetry."],"BC","A rectangle needs four right angles and has two pairs of parallel sides."),
@@ -92,15 +101,15 @@ const math20:Task[]=[
   number("4.MD.C.5","A dial has 12 equal spaces around its center. How many degrees does the pointer sweep across 7 spaces?",210,"Each space is 360 ÷ 12 = 30 degrees."),
   number("4.OA.A.3","The first bus leaves at 8:15 a.m. Another leaves every 18 minutes. How many buses have left by 9:30 a.m., including the first?",5,"Four full intervals fit in 75 minutes. Include the first bus."),
   number("4.MD.A.3","A rectangle is 4 times as long as it is wide. Its perimeter is 60 cm. Find its area in square centimeters.",144,"Ten widths equal 60. Multiply 6 by 24."),
-  {...fields("4.MD.A.2","A tank holds 8 L when full. It starts half full. A pump adds 375 mL each minute for 8 minutes.",["Added (mL)","Space still empty (mL)"],[3000,1000],"8 × 375 = 3,000. The empty half held 4,000 mL."),points:2},
+  twoPointFields(fields("4.MD.A.2","A tank holds 8 L when full. It starts half full. A pump adds 375 mL each minute for 8 minutes.",["Added (mL)","Space still empty (mL)"],[3000,1000],"8 × 375 = 3,000. The empty half held 4,000 mL.")),
   choice("4.OA.B.4","Jules says every odd number above 1 is prime. Which examples disprove this?",["21","23","29","35"],"AD","21 = 3 × 7 and 35 = 5 × 7."),
   choice("4.NBT.B.6","Why can 2,014 ÷ 4 have a zero in the tens place of its whole-number quotient?",["The final digit is even.","4 divides 20 exactly and the next 1 ten cannot make four tens.","4 is smaller than 14.","The dividend contains zero."],"B","After 5 hundreds there is only 1 ten to share. Regroup it into ones."),
   choice("4.NF.A.2","Sam uses 1 as a benchmark for 11/12 and 7/8. Which comparison explains the result?",["7/8 is larger because 8 is smaller.","Both are equal because each lacks one part.","11/12 is larger because 1/12 is less than 1/8.","11/12 is smaller because 12 is larger."],"C","A smaller gap from 1 means a larger fraction here."),
   match("4.G.A.2","Classify triangles by their largest angle.",["Largest angle 89°","Largest angle 110°","Largest angle 90°"],["Right","Acute","Obtuse"],["0:1","1:2","2:0"]),
   choice("4.G.A.3","Which shapes have more than two lines of symmetry?",["Square","Non-square rectangle","Equilateral triangle","Triangle with three different sides"],"AC","A square has four and an equilateral triangle has three."),
-  number("4.MD.C.7","Three angles fit together at a point with no gaps or overlap. One measures 124°. The other two are equal. Find one of the equal angles in degrees.",118,"360 − 124 = 236. Share equally."),
+  number("4.MD.C.7","Three angles make a full turn around a point with no gaps or overlap. One measures 124°. The other two are equal. Find one of the equal angles in degrees.",118,"360 − 124 = 236. Share equally."),
   choice("4.NBT.B.5","A student writes 52 × 38 = 52 × 40 − 2. What should replace the final 2?",["38","40","52","104"],"D","Remove two entire groups of 52."),
-  choice("4.MD.A.3","Two rectangular pens each have area 48 square feet and whole-number sides. Which has the least perimeter?",["1 by 48","3 by 16","4 by 12","6 by 8"],"D","Their perimeters are 98, 38, 32 and 28 feet. The omitted 2 by 24 pen needs 52 feet."),
+  choice("4.MD.A.3","Four rectangular pens each have area 48 square feet and whole-number sides. Which has the least perimeter?",["1 by 48","3 by 16","4 by 12","6 by 8"],"D","Their perimeters are 98, 38, 32 and 28 feet. The omitted 2 by 24 pen needs 52 feet."),
   number("4.MD.B.4","On a line plot each X represents one bottle. The marks are 1/4 L: XX, 1/2 L: XXX, 3/4 L: XXXX. How many whole liters are in all the bottles together?",5,"2 + 6 + 12 = 20 quarters, or 5 liters."),
   fields("4.OA.A.3","A hall removes 2 seats from every third row, starting with row 3. It began with 14 rows of 16 seats.",["Rows changed","Seats left"],[4,216],"Rows 3, 6, 9 and 12 lose 8 seats altogether. Subtract from 224."),
   number("4.MD.A.2","A club has $50. Rental costs $14, then each player costs $4. Two coaches also attend for $2 each. How many players can the club afford at most?",8,"50 − 14 − 4 leaves 32 dollars, enough for eight players.")
@@ -275,7 +284,7 @@ The museum owns a photograph of the shop with both names visible. On the back so
 We walked toward the kitchen. The hum grew louder. Through the window we saw trays moving on a belt. Each time a tray reached the end, we heard the clank. Then a worker switched off the belt. The hum stopped too.
 
 Back in class we played only the first recording. Most listeners guessed a truck, just as I had. Next we played the moment the truck left. The listeners asked to hear what happened near the kitchen. That was the best question of the day.`,[
-    withEvidence(choice("SL.4.3","Which observation first weakened the truck idea?",["A truck was parked there.","The sounds continued when it left.","The class guessed a truck.","The walk lasted a minute."],"B","The sound remained after the proposed source left."), ["The class expected quiet.", "The hum and clank persisted without the truck.", "The worker stood by a window.", "A recorder was used in three places."], "B"),
+    withEvidence(choice("SL.4.3","What did the listeners learn when they heard the truck pull away?",["It made both sounds.","It probably was not the source of the two sounds.","The clank came from its engine.","It made a sound only when it moved."],"B","The sound remained after the proposed source left."), ["The class expected quiet.", "The hum and clank persisted without the truck.", "The worker stood by a window.", "A recorder was used in three places."], "B"),
     choice("SL.4.3","What connects the sounds to the kitchen equipment?",["The group carried a recorder.","The class met indoors.","Tray arrivals matched the clanks.","Stopping the belt ended the hum."],"CD","The timing links each sound to a part of the machine."),
     choice("SL.4.2","Why did the speaker value the listeners’ request?",["They wanted more evidence before deciding.","They wanted to leave early.","They recognized every sound.","They had built the belt."],"A","They asked for the next recording when the first guess failed.")
   ],"test-20-sounds"),

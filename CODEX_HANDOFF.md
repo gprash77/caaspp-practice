@@ -1,5 +1,9 @@
 # CODEX HANDOFF
 
+## December 31, 2026 — Grade 4 CAASPP blind review
+
+All 20 forms use bank 2026-12-31.1. See [review scope and corrections](docs/grade4-blind-review.md). Preserve the original blind responses independently of generated fixtures. Test 1 Math CAT 29 requires strict inequality even though page 32 also lists the equality case. Review the documented adaptations before refreshing official content.
+
 ## STAR Set 2
 
 See the [blind review](docs/star-set2-blind-review.md) covering 204 items. Preserve the blind answer fixture independently of the app. New sessions record set2Revision 2. Prior Hard Math and Adaptive Math 2 attempts retain the earlier four challenge tasks.

@@ -1,10 +1,10 @@
 {
-  "bankVersion": "2026-12-27.2",
+  "bankVersion": "2026-12-31.1",
   "sections": {
     "math-cat": {
       "count": 31,
       "rawPoints": 32,
-      "canonicalSha256": "d6cd365429f1c2af44d720181db7d2e352f78fee6df347b47914860a742b5b92",
+      "canonicalSha256": "83f9659177a959ae89bf2690681b76e5bda6d2421b9e5bd63f75867968292aae",
       "keys": [
         "874510",
         "600000|10",
@@ -42,7 +42,7 @@
     "math-pt": {
       "count": 5,
       "rawPoints": 6,
-      "canonicalSha256": "76702dfd7e76564ddfdbb4a3c3cb06d37fb27d72917440a9001a4c925a9cef39",
+      "canonicalSha256": "365d3d58292e6df492d44914078154a1ae6468141f4fa5a9c0da65c15bdea827",
       "keys": [
         "60",
         "8|4",
@@ -54,7 +54,7 @@
     "ela-cat": {
       "count": 30,
       "rawPoints": 30,
-      "canonicalSha256": "991d884fcd3ba65ee7d91852b94490f9004c1b86dc9ab1b8a432758d6d9ac139",
+      "canonicalSha256": "3038f9a7e6bed5ea65ae832e27388e3660756f8cdf6a4f5ec3a86ae5178c7e38",
       "keys": [
         "C",
         "A",
@@ -91,7 +91,7 @@
     "ela-pt": {
       "count": 3,
       "rawPoints": 13,
-      "canonicalSha256": "63d0a216b5a22c4d5b582585eafe3c63e2b4b22225729a6c100469fa0f3da8ee",
+      "canonicalSha256": "c4d921f4ce42f29fb03a6acab8bfa0506c45548a4da31c7e28903ddaee7efe7c",
       "keys": [
         "Red thread suggests which box lost its ribbon. Weighing it at the dock can confirm that the birds weigh under a pound rather than four pounds.",
         "0:2|1:0|2:1",
